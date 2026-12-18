@@ -62,7 +62,7 @@
       "license": "Apache-2.0",
       "timeout_s": 30.0,
       "max_tool_calls": 12,
-      "content_sha256": "b1507fd49935567c9ac8146728ebfdde30ed4b803c245d85b6f8f3852492c31a"
+      "content_sha256": "fc0472273045e7311ce464b22ea3f849fc7e5a02f6614dd9d34207c141eb6eb3"
     },
     {
       "task_id": "cpp_ref_01_json_lexer",

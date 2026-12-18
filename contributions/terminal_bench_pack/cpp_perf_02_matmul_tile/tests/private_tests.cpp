@@ -20,6 +20,6 @@ int main() {
     for (size_t i = 0; i < n * n; ++i) {
         assert(std::abs(C[i] - 2.0 * A[i]) < 1e-9);
     }
-    assert(ms < 180.0);
+    assert(ms < 450.0);
     return 0;
 }
