@@ -3,19 +3,19 @@ experiment_name: "factorial_openweights_t4_2x2"
 trials_per_task: 3
 seeds: [11, 23, 37]
 temperature: 0.2
-max_turns: 6
+max_turns: 5
 use_docker: false
 run_mutation_tests: true
 
 models:
-  - model_id: "qwen2.5-coder:7b"
+  - model_id: "qwen2.5-coder:14b"
     family: "qwen2.5-coder"
-    size_b: 7.6
+    size_b: 14.8
     quantization: "Q4_K_M"
     runtime: "ollama-cuda-t4"
-  - model_id: "qwen2.5-coder:1.5b"
+  - model_id: "qwen2.5-coder:3b"
     family: "qwen2.5-coder"
-    size_b: 1.5
+    size_b: 3.1
     quantization: "Q4_K_M"
     runtime: "ollama-cuda-t4"
 

@@ -198,7 +198,7 @@ def _exec_claude_tool(workdir: Path, sandbox: TaskSandbox, name: str, args: Dict
             p.write_text(cur.replace(old_norm, new_norm, 1), encoding="utf-8")
             msg = f"Patched {rel}. Re-run public tests via `bash` to verify."
             return 0, msg, round((time.perf_counter() - t0) * 1000.0, 2)
-        return 1, "Provide `content` or (`old_text`, `new_text`).", 0.5
+        return 1, "Missing 'old_text' or 'content'. Provide BOTH 'old_text' and 'new_text' for targeted replace, OR pass 'content' with the complete updated file.", 0.5
 
     if name == "bash":
         cmd = str(args.get("command", ""))

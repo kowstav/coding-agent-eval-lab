@@ -94,7 +94,7 @@ def _apply_codex_patch(workdir: Path, args: Dict[str, Any]) -> tuple[int, str]:
             return 1, f"old_text not found in {rel}"
         p.write_text(cur.replace(old_norm, new_norm, 1), encoding="utf-8")
         return 0, f"Patched {rel}"
-    return 1, "Provide either `content` or (`old_text`, `new_text`)"
+    return 1, "Missing 'old_text' or 'content'. Provide BOTH 'old_text' and 'new_text' for targeted replace, OR pass 'content' with the complete updated file."
 
 
 CODEX_TOOLS = [
