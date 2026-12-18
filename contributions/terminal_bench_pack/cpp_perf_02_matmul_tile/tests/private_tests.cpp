@@ -5,7 +5,7 @@
 #include <vector>
 
 int main() {
-    const size_t n = 384;
+    const size_t n = 768;
     std::vector<double> A(n * n), B(n * n), C(n * n, 99.0);
     for (size_t i = 0; i < n; ++i) {
         for (size_t j = 0; j < n; ++j) {
@@ -20,6 +20,6 @@ int main() {
     for (size_t i = 0; i < n * n; ++i) {
         assert(std::abs(C[i] - 2.0 * A[i]) < 1e-9);
     }
-    assert(ms < 90.0);
+    assert(ms < 180.0);
     return 0;
 }

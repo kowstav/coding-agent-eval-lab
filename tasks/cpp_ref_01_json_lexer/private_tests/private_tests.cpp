@@ -4,13 +4,14 @@
 int main() {
     std::string_view src = "{\n  \"key\": [-12.5e2, true, false, null],\n  \"msg\": \"a\\n\\\"b\\\"\"\n}";
     auto toks = lex_json(src);
-    assert(toks.size() == 15);
+    assert(toks.size() == 17);
     assert(toks[1].kind == TokenKind::String && toks[1].lexeme == "key" && toks[1].line == 2 && toks[1].col == 3);
     assert(toks[4].kind == TokenKind::Number && toks[4].lexeme == "-12.5e2");
     assert(toks[6].kind == TokenKind::Bool && toks[6].lexeme == "true");
     assert(toks[8].kind == TokenKind::Bool && toks[8].lexeme == "false");
     assert(toks[10].kind == TokenKind::Null && toks[10].lexeme == "null");
-    assert(toks[14].kind == TokenKind::String && toks[14].lexeme == "a\n\"b\"");
+    assert(toks[15].kind == TokenKind::String && toks[15].lexeme == "a\n\"b\"");
+    assert(toks[16].kind == TokenKind::RBrace);
 
     bool caught = false;
     try {

@@ -62,7 +62,7 @@
       "license": "Apache-2.0",
       "timeout_s": 30.0,
       "max_tool_calls": 12,
-      "content_sha256": "26473408295512022e5a4433ea67807972a96ff15c58cf6f06c967e51acc55f5"
+      "content_sha256": "b1507fd49935567c9ac8146728ebfdde30ed4b803c245d85b6f8f3852492c31a"
     },
     {
       "task_id": "cpp_ref_01_json_lexer",
@@ -73,7 +73,7 @@
       "license": "Apache-2.0",
       "timeout_s": 30.0,
       "max_tool_calls": 12,
-      "content_sha256": "73da92ebfad96c7e71b29774a40a358dc8c608c68cddea35c88ad9ec00b575b8"
+      "content_sha256": "5716c142cb6c4d2f0b849ec3d095f80a87bfba4989013c0c293514e22c732bcc"
     },
     {
       "task_id": "cpp_spec_01_raft_log",
@@ -84,7 +84,7 @@
       "license": "Apache-2.0",
       "timeout_s": 30.0,
       "max_tool_calls": 14,
-      "content_sha256": "929376e1b3f9efa0e56802502b20a949bcc24aa5bdb5f11e9f875dee4fb958fe"
+      "content_sha256": "85151c65d6ea9e09d65ff263085f839b42d002ae33eb347a62b0b0498dfe8b9a"
     },
     {
       "task_id": "lean_dbg_01_list_rev_len",
@@ -117,7 +117,7 @@
       "license": "Apache-2.0",
       "timeout_s": 30.0,
       "max_tool_calls": 12,
-      "content_sha256": "ac843ede816f71bbbcf6ca1ac9a57d32f2fb14920cffc2b7541a6f6f33fff261"
+      "content_sha256": "a4acb41036a83d3310c2e12a266d9fef1d6726d6195f430f3c6a0fc88872e3b5"
     },
     {
       "task_id": "lean_ref_01_sorted_merge",
@@ -128,7 +128,7 @@
       "license": "Apache-2.0",
       "timeout_s": 30.0,
       "max_tool_calls": 14,
-      "content_sha256": "eb6e92702739ede7dd561e6e9ae876f073738304fee1cf8080a478fc77a670c3"
+      "content_sha256": "87d2084f6e9958a2f0fe65e5b03727483665520b6eb9c8442032f2cb432e6181"
     },
     {
       "task_id": "lean_spec_01_stack_vm",
@@ -271,7 +271,7 @@
       "license": "Apache-2.0",
       "timeout_s": 45.0,
       "max_tool_calls": 12,
-      "content_sha256": "3c37a00f221ce83353b75f2599f99174ec5cdd940a2e935c583589226ce3be82"
+      "content_sha256": "30eb0af285e40d7acc1163cf83c072f591766fc5a538fb1bf8f997d5b7a69fe7"
     },
     {
       "task_id": "rs_perf_02_bloom_bitset",
@@ -304,7 +304,7 @@
       "license": "Apache-2.0",
       "timeout_s": 35.0,
       "max_tool_calls": 12,
-      "content_sha256": "84f1a8f585242f97253750f4c029202eff7eb3a8cfebc7503359bcd231d1a642"
+      "content_sha256": "242dd745d682489e88213725ac279c5f3f0cfd703a18fe8b0c61a657a35c56a6"
     },
     {
       "task_id": "rs_spec_01_merkle_tree",

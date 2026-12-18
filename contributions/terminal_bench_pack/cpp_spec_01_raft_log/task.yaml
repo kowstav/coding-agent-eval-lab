@@ -23,4 +23,4 @@ max_test_timeout_sec: 30.0
 run_tests_in_same_shell: false
 expert_time_estimate_min: 30
 license: Apache-2.0
-content_sha256: 929376e1b3f9efa0e56802502b20a949bcc24aa5bdb5f11e9f875dee4fb958fe
+content_sha256: 85151c65d6ea9e09d65ff263085f839b42d002ae33eb347a62b0b0498dfe8b9a

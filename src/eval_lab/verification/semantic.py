@@ -102,7 +102,7 @@ def _check_lean_source(
 
     verify_lean = workdir / "private_tests" / "Verify.lean"
     if verify_lean.exists():
-        res = sandbox.run_cmd("lean private_tests/Verify.lean", timeout_s=task.budget.timeout_s)
+        res = sandbox.run_cmd("LEAN_PATH=. lean private_tests/Verify.lean", timeout_s=task.budget.timeout_s)
         combined = res.stdout + "\n" + res.stderr
         if res.exit_code != 0:
             violations.append(f"Lean Verify.lean kernel check failed: {combined.strip()[:400]}")

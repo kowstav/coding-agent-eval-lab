@@ -1,4 +1,4 @@
 [
-  {"id": "mut_no_zero_len", "file": "src/lib.rs", "target": "if len == 0 {\n                        out.push(Frame { tag, payload: Vec::new() });\n                    } else {", "replacement": "if false {\n                        out.push(Frame { tag, payload: Vec::new() });\n                    } else {"},
+  {"id": "mut_allow_oversize", "file": "src/lib.rs", "target": "if len > self.max_frame_len {", "replacement": "if len > self.max_frame_len + 100 {"},
   {"id": "mut_wrong_endian", "file": "src/lib.rs", "target": "u32::from_be_bytes", "replacement": "u32::from_le_bytes"}
 ]
