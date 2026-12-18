@@ -12,10 +12,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 
 def _extract_json_objects(text: str) -> List[dict]:
-    """Parse tool-call JSON payloads from ```json fences or raw JSON objects."""
+    """Parse tool-call JSON payloads from `<tool_call>` blocks, ```json fences, or raw JSON objects."""
     objs: List[dict] = []
+    tc_blocks = re.findall(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", text, flags=re.DOTALL)
     fenced = re.findall(r"```(?:json)?\s*\n(.*?)\n```", text, flags=re.DOTALL)
-    candidates = fenced if fenced else [text.strip()]
+    candidates = tc_blocks + fenced if (tc_blocks or fenced) else [text.strip()]
     for cand in candidates:
         cand = cand.strip()
         if not cand.startswith("{"):

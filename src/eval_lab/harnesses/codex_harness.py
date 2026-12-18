@@ -153,10 +153,8 @@ class CodexProtocolHarness(AgentHarness):
         starter_ctx = read_workspace_context(sandbox.workdir)
         sys_prompt = (
             "You are Codex, a concise terminal coding agent. You have two tools: `shell` and `apply_patch`.\n"
-            "Note: `public_test_cmd` is only a minimal smoke check — starter code may already pass it while missing requirements.\n"
-            "Preserve all existing starter function, class, method, and module signatures exactly unless asked otherwise, "
-            "implement EVERY requirement and edge case in the specification without editing tests, "
-            "verify with the public test command, and never run `git clone`, `git commit`, or `git push`.\n"
+            "Starter files are already provided above. Starter code is buggy/incomplete even if the minimal smoke test passes — do NOT just run tests and stop.\n"
+            "First call `apply_patch` with the complete updated implementation file (preserving all existing starter signatures and exports, never editing tests), then verify with `shell` using `public_test_cmd`, and never run `git clone`, `git commit`, or `git push`.\n"
             "When calling a tool without native tool syntax, emit one ```json\n{\"tool\": \"...\", \"args\": {...}}\n``` block."
         )
         user_msg = (
@@ -175,7 +173,7 @@ class CodexProtocolHarness(AgentHarness):
         seen_signatures: set[str] = set()
         step = 0
 
-        for _ in range(max_turns):
+        for turn in range(max_turns):
             if step >= task.budget.max_tool_calls:
                 res.hit_tool_budget = True
                 break
@@ -202,6 +200,18 @@ class CodexProtocolHarness(AgentHarness):
 
             calls, content = parse_openai_tool_calls(choice_msg)
             if not calls:
+                if not sandbox.get_git_diff().strip() and turn < max_turns - 1:
+                    messages.append(
+                        {
+                            "role": "user",
+                            "content": (
+                                "No repository file has been edited yet (`git diff` is empty). "
+                                "Starter code fails hidden specification tests even if smoke tests pass. "
+                                "Call `apply_patch` now with the fixed implementation file."
+                            ),
+                        }
+                    )
+                    continue
                 break
 
             for call_id, name, args in calls:

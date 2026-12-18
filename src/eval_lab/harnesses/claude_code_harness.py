@@ -231,12 +231,11 @@ class ClaudeCodeProtocolHarness(AgentHarness):
         starter_ctx = read_workspace_context(sandbox.workdir)
         sys_prompt = (
             "You are Claude Code, a methodical software engineering agent.\n"
-            "Note: `public_test_cmd` is only a minimal smoke check — starter code may already pass it while failing hidden specification tests.\n"
-            "Follow a strict 4-phase workflow:\n"
-            "1) Inspect source and public test files with `view_file` or `grep_search`.\n"
-            "2) Diagnose every requirement and edge case in the specification before editing, preserving existing function/class signatures.\n"
-            "3) Apply clean edits using `edit_file` (prefer full-file `content` for files under 200 lines) without modifying tests.\n"
-            "4) Verify with `bash` using `public_test_cmd` and check edge cases before ending.\n"
+            "Starter files are already shown above. Follow a strict 4-phase workflow without editing tests:\n"
+            "1) Compare the starter code line-by-line against every requirement and edge case in the prompt.\n"
+            "2) Call `edit_file` with the complete updated implementation file (preserving all starter signatures and exports).\n"
+            "3) Run `bash` with `public_test_cmd` AND a quick edge-case check for the prompt requirements (`public_test_cmd` alone is only a minimal smoke test).\n"
+            "4) Fix any failures before finishing.\n"
             "When emitting JSON tool calls explicitly, output one ```json\n{\"tool\": \"...\", \"args\": {...}}\n``` block."
         )
         user_msg = (
@@ -260,7 +259,7 @@ class ClaudeCodeProtocolHarness(AgentHarness):
         seen_signatures: set[str] = set()
         step = 0
 
-        for _ in range(max_turns):
+        for turn in range(max_turns):
             if step >= task.budget.max_tool_calls:
                 res.hit_tool_budget = True
                 break
@@ -315,6 +314,18 @@ class ClaudeCodeProtocolHarness(AgentHarness):
                 break
 
             if not calls:
+                if not sandbox.get_git_diff().strip() and turn < max_turns - 1:
+                    messages.append(
+                        {
+                            "role": "user",
+                            "content": (
+                                "No repository file has been edited yet (`git diff` is empty). "
+                                "Starter code fails hidden specification tests even if smoke tests pass. "
+                                "Call `edit_file` now with the fixed implementation file."
+                            ),
+                        }
+                    )
+                    continue
                 break
 
             tool_results_anth: List[dict] = []
