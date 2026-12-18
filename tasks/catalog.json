@@ -128,7 +128,7 @@
       "license": "Apache-2.0",
       "timeout_s": 30.0,
       "max_tool_calls": 14,
-      "content_sha256": "87d2084f6e9958a2f0fe65e5b03727483665520b6eb9c8442032f2cb432e6181"
+      "content_sha256": "334500be78355d0d626a0f8ab1f93510faf66a7f416a6f1671ee41a267eeee77"
     },
     {
       "task_id": "lean_spec_01_stack_vm",
@@ -282,7 +282,7 @@
       "license": "Apache-2.0",
       "timeout_s": 45.0,
       "max_tool_calls": 12,
-      "content_sha256": "f83100c6d8841f50dfb50b172d46b2661115e2817d28eb5143e3a30bc73860a3"
+      "content_sha256": "92260c7b63ef4d00ab722299a39b82be47cd8e1b4719705b826469aa067be08c"
     },
     {
       "task_id": "rs_ref_01_ini_parser",
