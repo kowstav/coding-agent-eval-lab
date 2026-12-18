@@ -12,7 +12,12 @@ from typing import Any, Dict, List, Optional
 from ..sandbox import TaskSandbox
 from ..schema import TaskSpec, ToolAction
 from .base import AgentHarness, HarnessRunResult, compute_cost_usd, is_safe_workspace_path
-from .llm_protocol import list_workspace_summary, parse_openai_tool_calls, post_openai_chat
+from .llm_protocol import (
+    list_workspace_summary,
+    parse_openai_tool_calls,
+    post_openai_chat,
+    read_workspace_context,
+)
 
 
 def parse_codex_jsonl_events(stdout_text: str) -> dict:
@@ -145,16 +150,19 @@ class CodexProtocolHarness(AgentHarness):
         max_turns: int = 6,
     ) -> HarnessRunResult:
         files_list = list_workspace_summary(sandbox.workdir)
+        starter_ctx = read_workspace_context(sandbox.workdir)
         sys_prompt = (
             "You are Codex, a concise terminal coding agent. You have two tools: `shell` and `apply_patch`.\n"
-            "Note: the public test command is only a minimal smoke check — starter code may already pass it while missing requirements.\n"
-            "Always read the target source file(s), implement EVERY requirement and edge case in the specification without editing tests,\n"
-            "prefer full-file `apply_patch(path, content)` for clean rewrites, verify with the public test command, and never run `git clone`, `git commit`, or `git push`.\n"
+            "Note: `public_test_cmd` is only a minimal smoke check — starter code may already pass it while missing requirements.\n"
+            "Preserve all existing starter function, class, method, and module signatures exactly unless asked otherwise, "
+            "implement EVERY requirement and edge case in the specification without editing tests, "
+            "verify with the public test command, and never run `git clone`, `git commit`, or `git push`.\n"
             "When calling a tool without native tool syntax, emit one ```json\n{\"tool\": \"...\", \"args\": {...}}\n``` block."
         )
         user_msg = (
             f"Task ID: {task.task_id} ({task.language.value} / {task.category.value})\n"
             f"Workspace files:\n{files_list}\n\n"
+            f"Starter repository files:\n{starter_ctx}\n\n"
             f"Public test command: `{task.public_test_cmd}`\n\n"
             f"Specification:\n{task.prompt}"
         )
@@ -189,6 +197,7 @@ class CodexProtocolHarness(AgentHarness):
             res.prompt_tokens += int(usage.get("prompt_tokens", 0))
             res.completion_tokens += int(usage.get("completion_tokens", 0))
             choice_msg = (reply.get("choices") or [{}])[0].get("message") or {}
+            native_tc = bool(choice_msg.get("tool_calls"))
             messages.append(choice_msg)
 
             calls, content = parse_openai_tool_calls(choice_msg)
@@ -233,13 +242,27 @@ class CodexProtocolHarness(AgentHarness):
                         human_intervention=human_flag,
                     )
                 )
-                messages.append(
-                    {
-                        "role": "tool",
-                        "tool_call_id": call_id,
-                        "content": (txt or "(empty output)")[-2500:],
-                    }
-                )
+                clipped = (txt or "(empty output)")[-2500:]
+                if human_flag:
+                    clipped = (
+                        "WARNING: Repeated identical tool call. Read the previous output/error and modify your approach.\n"
+                        + clipped
+                    )
+                if native_tc:
+                    messages.append(
+                        {
+                            "role": "tool",
+                            "tool_call_id": call_id,
+                            "content": clipped,
+                        }
+                    )
+                else:
+                    messages.append(
+                        {
+                            "role": "user",
+                            "content": f"[Tool result: {name} | exit_code={rc}]\n{clipped}",
+                        }
+                    )
 
         res.cost_usd = compute_cost_usd(model_id, res.prompt_tokens, res.completion_tokens)
         return res

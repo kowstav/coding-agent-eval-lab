@@ -18,6 +18,7 @@ from .llm_protocol import (
     parse_openai_tool_calls,
     post_anthropic_messages,
     post_openai_chat,
+    read_workspace_context,
 )
 
 
@@ -227,12 +228,13 @@ class ClaudeCodeProtocolHarness(AgentHarness):
         max_turns: int = 6,
     ) -> HarnessRunResult:
         files_list = list_workspace_summary(sandbox.workdir)
+        starter_ctx = read_workspace_context(sandbox.workdir)
         sys_prompt = (
             "You are Claude Code, a methodical software engineering agent.\n"
             "Note: `public_test_cmd` is only a minimal smoke check — starter code may already pass it while failing hidden specification tests.\n"
             "Follow a strict 4-phase workflow:\n"
             "1) Inspect source and public test files with `view_file` or `grep_search`.\n"
-            "2) Diagnose every requirement and edge case in the specification before editing.\n"
+            "2) Diagnose every requirement and edge case in the specification before editing, preserving existing function/class signatures.\n"
             "3) Apply clean edits using `edit_file` (prefer full-file `content` for files under 200 lines) without modifying tests.\n"
             "4) Verify with `bash` using `public_test_cmd` and check edge cases before ending.\n"
             "When emitting JSON tool calls explicitly, output one ```json\n{\"tool\": \"...\", \"args\": {...}}\n``` block."
@@ -240,6 +242,7 @@ class ClaudeCodeProtocolHarness(AgentHarness):
         user_msg = (
             f"Task ID: {task.task_id} ({task.language.value} / {task.category.value})\n"
             f"Repository layout:\n{files_list}\n\n"
+            f"Starter repository files:\n{starter_ctx}\n\n"
             f"Public test command: `{task.public_test_cmd}`\n\n"
             f"Requirements:\n{task.prompt}"
         )
@@ -261,6 +264,7 @@ class ClaudeCodeProtocolHarness(AgentHarness):
             if step >= task.budget.max_tool_calls:
                 res.hit_tool_budget = True
                 break
+            native_tc = True
             try:
                 if use_anthropic:
                     anth_tools = [
@@ -303,6 +307,7 @@ class ClaudeCodeProtocolHarness(AgentHarness):
                     res.prompt_tokens += int(usage.get("prompt_tokens", 0))
                     res.completion_tokens += int(usage.get("completion_tokens", 0))
                     choice_msg = (reply.get("choices") or [{}])[0].get("message") or {}
+                    native_tc = bool(choice_msg.get("tool_calls"))
                     messages.append(choice_msg)
                     calls, _ = parse_openai_tool_calls(choice_msg)
             except Exception as exc:
@@ -339,12 +344,21 @@ class ClaudeCodeProtocolHarness(AgentHarness):
                     )
                 )
                 clipped = (txt or "(empty output)")[-2500:]
+                if human_flag:
+                    clipped = (
+                        "WARNING: Repeated identical tool call. Read the previous error and modify your approach.\n"
+                        + clipped
+                    )
                 if use_anthropic:
                     tool_results_anth.append(
                         {"type": "tool_result", "tool_use_id": call_id, "content": clipped}
                     )
-                else:
+                elif native_tc:
                     messages.append({"role": "tool", "tool_call_id": call_id, "content": clipped})
+                else:
+                    messages.append(
+                        {"role": "user", "content": f"[Tool result: {name} | exit_code={rc}]\n{clipped}"}
+                    )
 
             if use_anthropic and tool_results_anth:
                 messages.append({"role": "user", "content": tool_results_anth})

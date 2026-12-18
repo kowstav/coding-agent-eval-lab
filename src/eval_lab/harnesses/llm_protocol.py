@@ -41,7 +41,7 @@ def post_openai_chat(
     temperature: float = 0.2,
     seed: int = 11,
     max_tokens: int = 2048,
-    timeout_s: float = 90.0,
+    timeout_s: float = 180.0,
 ) -> dict:
     url = base_url.rstrip("/") + "/chat/completions"
     payload: Dict[str, Any] = {
@@ -77,7 +77,7 @@ def post_anthropic_messages(
     tools: Optional[List[dict]] = None,
     temperature: float = 0.2,
     max_tokens: int = 2048,
-    timeout_s: float = 90.0,
+    timeout_s: float = 180.0,
 ) -> dict:
     url = "https://api.anthropic.com/v1/messages"
     payload: Dict[str, Any] = {
@@ -114,6 +114,33 @@ def list_workspace_summary(workdir: Path, max_files: int = 24) -> str:
             continue
         files.append(rel)
     return "\n".join(files[:max_files])
+
+
+def read_workspace_context(workdir: Path, max_total_chars: int = 6000) -> str:
+    """Return initial source and public test file contents up to max_total_chars."""
+    skip_dirs = (".git/", "target/", ".lake/", "__pycache__/", "private_tests/")
+    skip_names = {".gitignore", "Cargo.lock", "build_pub", "build_priv"}
+    chunks: List[str] = []
+    used = 0
+    for p in sorted(workdir.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(workdir).as_posix()
+        if rel.startswith(".") or any(seg in rel for seg in skip_dirs) or p.name in skip_names:
+            continue
+        raw = p.read_bytes()
+        if b"\x00" in raw[:4096]:
+            continue
+        txt = raw.decode("utf-8", errors="replace")
+        block = f"--- FILE: {rel} ---\n{txt.rstrip()}\n"
+        if used + len(block) > max_total_chars:
+            rem = max_total_chars - used
+            if rem > 120:
+                chunks.append(block[:rem] + "\n...(truncated)\n")
+            break
+        chunks.append(block)
+        used += len(block)
+    return "\n".join(chunks)
 
 
 def parse_openai_tool_calls(choice_msg: dict) -> Tuple[List[Tuple[str, str, Dict[str, Any]]], str]:
