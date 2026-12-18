@@ -1,0 +1,21 @@
+instruction: "Fix the proofs in `MainTask.lean` inside `namespace BenchTask` without\
+  \ `sorry`, `admit`, or custom axioms:\n- `mem_insert_self : \u2200 (k : Nat) (t\
+  \ : Tree), Tree.mem k (Tree.insert k t) = true`\n- `mem_insert_other : \u2200 (k\
+  \ x : Nat) (t : Tree), k \u2260 x \u2192 Tree.mem k (Tree.insert x t) = Tree.mem\
+  \ k t`"
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: medium
+category: debugging
+tags:
+- lean
+- debugging
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 30.0
+max_test_timeout_sec: 30.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: 88fa1ce93e34ff84abf5f9bb73e6d15fda07a22e3880d953a4319c566fb6ea46

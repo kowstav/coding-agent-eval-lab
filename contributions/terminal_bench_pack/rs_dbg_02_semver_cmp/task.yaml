@@ -1,0 +1,31 @@
+instruction: 'Fix `SemVer::parse` and `Ord`/`PartialOrd`/`PartialEq` in `src/lib.rs`
+  to comply with SemVer 2.0:
+
+  - Reject leading zeros on numeric `major`/`minor`/`patch` and numeric prerelease
+  identifiers (`01` invalid, `0` valid), reject empty components.
+
+  - Build metadata (`+...`) must be preserved in `build: Option<String>` yet IGNORED
+  for equality (`Eq`) and precedence (`Ord`)!
+
+  - Prerelease precedence: normal release `1.0.0 > 1.0.0-alpha` (no prerelease > has
+  prerelease).
+
+  - Prerelease identifiers compare dot-by-dot: numeric < non-numeric (`alpha.1 < alpha.beta`),
+  numeric compared numerically (`alpha.2 < alpha.10`), shorter prefix < longer (`alpha
+  < alpha.1`).'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: medium
+category: debugging
+tags:
+- rust
+- debugging
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 35.0
+max_test_timeout_sec: 35.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: efc3f7acec4d5ed26ac620c77089da204586e58869316f2bb01f9a384b5ec9d3

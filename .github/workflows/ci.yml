@@ -1,0 +1,82 @@
+name: Coding-Agent Eval Lab CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  python-unit-and-adapters:
+    name: Python Unit Tests, 8-Task Fail-to-Pass, Mutation & Terminal-Bench Pack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install eval-lab and Inspect AI adapter
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -e ".[inspect]"
+      - name: Run unit tests (schema, verification, parsers, factorial stats, IRT, adapters)
+        run: |
+          PYTHONPATH=src pytest -v tests/
+      - name: Validate all 8 Python tasks (noop=0/8, oracle=8/8, semantics, patch hygiene, mutation kill)
+        run: |
+          PYTHONPATH=src eval-lab validate --languages python --workers 2 --out /tmp/val_python.json
+      - name: Verify Terminal-Bench pack parity (28 tasks)
+        run: |
+          PYTHONPATH=src eval-lab export-tb --out /tmp/tb_verify
+
+  rust-cpp-task-suite:
+    name: Rust (8 Tasks) + C++20 (6 Tasks) Fail-to-Pass & Mutation Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install eval-lab and ensure Rust/C++20 toolchains
+        run: |
+          pip install -e .
+          rustc --version && cargo --version && g++ --version
+      - name: Validate all 8 Rust + 6 C++20 tasks offline (noop=0/14, oracle=14/14, mutations)
+        run: |
+          PYTHONPATH=src eval-lab validate --languages rust,cpp --workers 2 --out /tmp/val_rust_cpp.json
+
+  lean-task-suite:
+    name: Lean 4 Kernel Verification Suite (6 Tasks, Axiom & Sorry Checks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install elan + Lean v4.36.0 and eval-lab
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          pip install -e .
+      - name: Validate all 6 Lean 4 tasks (noop=0/6, oracle=6/6, Verify.lean axioms & mutations)
+        run: |
+          PYTHONPATH=src eval-lab validate --languages lean --workers 2 --out /tmp/val_lean.json
+
+  docker-and-pack-verify:
+    name: Isolated Docker Runner (--network none) Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build Python eval container and execute offline sandboxed trial
+        run: |
+          pip install -e .
+          docker build -f docker/Dockerfile.eval-python -t eval-lab/python:latest .
+          PYTHONPATH=src eval-lab run --tasks py_dbg_01_lru_ttl --harness oracle --model oracle-gold --seeds 0 --docker --out /tmp/docker_trace.jsonl
+          python3 -c 'import json; r=json.loads(open("/tmp/docker_trace.jsonl").read().splitlines()[0]); assert r["solved"] is True, r'

@@ -1,0 +1,37 @@
+# Pinned harness, framework, and language toolchain versions for reproducible evaluation
+schema_version: "1.0"
+harnesses:
+  codex_cli:
+    package: "@openai/codex"
+    version: "0.42.0"
+    flags: ["exec", "--json", "--full-auto", "--skip-git-repo-check"]
+    approval_policy: "never"
+    sandbox_mode: "workspace-write"
+  claude_code_cli:
+    package: "@anthropic-ai/claude-code"
+    version: "1.0.88"
+    flags: ["-p", "--output-format", "stream-json", "--verbose", "--dangerously-skip-permissions"]
+    permission_mode: "bypassPermissions"
+  codex_protocol:
+    harness_id: "codex-harness"
+    protocol_version: "0.42.0-compat"
+    tools: ["shell", "apply_patch"]
+    system_style: "concise_patch_first"
+    max_turns_default: 6
+  claude_code_protocol:
+    harness_id: "claude-code-harness"
+    protocol_version: "1.0.88-compat"
+    tools: ["view_file", "edit_file", "grep_search", "bash"]
+    system_style: "inspect_plan_edit_verify"
+    max_turns_default: 6
+
+frameworks:
+  inspect_ai: "0.3.40"
+  terminal_bench: "0.2.15"
+
+toolchains:
+  python: "3.11"
+  rustc: "1.83.0"
+  gxx: "13.2.0"
+  cxx_std: "c++20"
+  lean: "leanprover/lean4:v4.36.0"

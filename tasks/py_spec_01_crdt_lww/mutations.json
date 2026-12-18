@@ -1,0 +1,4 @@
+[
+  {"id": "mut_remove_wins_tie", "file": "crdt.py", "target": "return self.add_set[elem] >= self.remove_set[elem]", "replacement": "return self.add_set[elem] > self.remove_set[elem]"},
+  {"id": "mut_compact_drops_live", "file": "crdt.py", "target": "rver > self.add_set[k]", "replacement": "rver >= self.add_set[k]"}
+]

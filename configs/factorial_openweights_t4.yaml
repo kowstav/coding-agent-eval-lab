@@ -1,0 +1,22 @@
+# Reproducible Open-Weight 2x2 Factorial Matrix executed on Colab NVIDIA Tesla T4
+experiment_name: "factorial_openweights_t4_2x2"
+trials_per_task: 3
+seeds: [11, 23, 37]
+temperature: 0.2
+max_turns: 6
+use_docker: false
+run_mutation_tests: true
+
+models:
+  - model_id: "Qwen/Qwen2.5-Coder-3B-Instruct"
+    family: "qwen2.5-coder"
+    size_b: 3.0
+  - model_id: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+    family: "qwen2.5-coder"
+    size_b: 1.5
+
+harnesses:
+  - harness_id: "codex-harness"
+    pinned_protocol: "codex-0.42.0-compat"
+  - harness_id: "claude-code-harness"
+    pinned_protocol: "claude-code-1.0.88-compat"

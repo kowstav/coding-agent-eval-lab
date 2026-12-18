@@ -1,0 +1,31 @@
+instruction: 'Implement `MerkleTree` in `src/lib.rs` (pure Rust `std`, zero external
+  crates):
+
+  - Deterministic leaf hash: `H_leaf(data) = fnv1a_256(b"\x00" || data)` returning
+  `[u8; 32]` (4 independent 64-bit FNV-style lanes or SHA-256).
+
+  - Domain-separated internal node hash: `H_node(left, right) = hash(b"\x01" || left
+  || right)`.
+
+  - Odd node counts at any tree level duplicate the last node `(last, last)` cleanly.
+  Empty leaf slice returns `None` for `root()`.
+
+  - `proof(index: usize) -> Option<Vec<ProofStep>>` generates sibling hashes + `is_left`
+  directions; `verify_proof(leaf: &[u8], proof: &[ProofStep], expected_root: [u8;
+  32]) -> bool` verifies inclusion and rejects any tampered leaf or sibling.'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: hard
+category: spec_impl
+tags:
+- rust
+- spec_impl
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 35.0
+max_test_timeout_sec: 35.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 30
+license: Apache-2.0
+content_sha256: 92514e5a29c9c25de46bbceb03b2a676225b92d61ad46fd4d2f6cd317ca128c4

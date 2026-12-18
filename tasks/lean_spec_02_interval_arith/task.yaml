@@ -1,0 +1,21 @@
+task_id: lean_spec_02_interval_arith
+title: "Implement Lean 4 sound integer interval addition and negation with soundness proofs"
+language: lean
+category: spec_impl
+difficulty_tier: medium
+license: Apache-2.0
+prompt: |
+  In `MainTask.lean` (`namespace BenchTask`), implement `iadd`, `ineg`, and prove soundness without `sorry`:
+  - `iadd_sound : ∀ (a b : Interval) (x y : Int), a.contains x → b.contains y → (iadd a b).contains (x + y)`
+  - `ineg_sound : ∀ (a : Interval) (x : Int), a.contains x → (ineg a).contains (-x)`
+public_test_cmd: "lean MainTask.lean"
+private_test_cmd: "python3 private_tests/check_lean.py"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  lean_target_file: "MainTask.lean"
+  lean_theorems: ["BenchTask.iadd_sound", "BenchTask.ineg_sound"]
+  forbid_public_test_edits: true

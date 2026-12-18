@@ -1,0 +1,5 @@
+[
+  {"id": "mut_pre_lex_cmp", "file": "src/lib.rs", "target": "(true, true) => a.parse::<u64>().unwrap().cmp(&b.parse::<u64>().unwrap()),", "replacement": "(true, true) => a.cmp(b),"},
+  {"id": "mut_eq_includes_build", "file": "src/lib.rs", "target": "&& self.pre == other.pre", "replacement": "&& self.pre == other.pre && self.build == other.build"},
+  {"id": "mut_allow_leading_zero", "file": "src/lib.rs", "target": "if s.len() > 1 && s.starts_with('0') {", "replacement": "if false && s.starts_with('0') {"}
+]

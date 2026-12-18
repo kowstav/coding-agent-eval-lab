@@ -1,0 +1,4 @@
+[
+  {"id": "mut_no_error_isolation", "file": "event_bus.py", "target": "except Exception as exc:\n                self.errors.append((topic, exc))", "replacement": "except ValueError as exc:\n                self.errors.append((topic, exc))"},
+  {"id": "mut_no_replay", "file": "event_bus.py", "target": "if replay_last and topic in self._history:", "replacement": "if False and topic in self._history:"}
+]

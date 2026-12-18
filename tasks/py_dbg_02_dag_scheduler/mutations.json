@@ -1,0 +1,5 @@
+[
+  {"id": "mut_no_cycle_raise", "file": "scheduler.py", "target": "if len(order) != len(tasks):\n        raise CycleError(\"Cycle detected in dependency graph\")", "replacement": "pass"},
+  {"id": "mut_pop_end_instead_heap", "file": "scheduler.py", "target": "cur = heapq.heappop(heap)", "replacement": "cur = heap.pop()"},
+  {"id": "mut_unknown_ignored", "file": "scheduler.py", "target": "if u not in known or v not in known:\n            raise CycleError(f\"Unknown task edge: {(u, v)}\")", "replacement": "if u not in known or v not in known:\n            continue"}
+]

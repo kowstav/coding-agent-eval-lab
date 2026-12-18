@@ -1,0 +1,24 @@
+task_id: cpp_spec_01_raft_log
+title: "Implement Raft AppendEntries consistency check, conflict truncation, and commit_index update"
+language: cpp
+category: spec_impl
+difficulty_tier: hard
+license: Apache-2.0
+prompt: |
+  Implement `RaftLog` in `include/raft_log.hpp` (1-indexed Raft log entries `{term, command}`):
+  - `last_index()`, `last_term()`, `term_at(idx)` (`0` when `idx == 0` or out of bounds), `commit_index()`.
+  - `append_local(term, cmd)` appends locally and returns new 1-based index.
+  - `append_entries(prev_log_index, prev_log_term, entries, leader_commit) -> bool`:
+    1. Return `false` if `prev_log_index > last_index()` OR `term_at(prev_log_index) != prev_log_term`.
+    2. Walk `entries` starting at `idx = prev_log_index + 1`: if an existing entry conflicts (`term_at(idx) != entry.term`), truncate existing log from `idx` onward and append remaining entries; DO NOT truncate already-matching prefix entries if an older RPC arrives out-of-order!
+    3. Advance `commit_index_ = max(commit_index_, min(leader_commit, last_index()))` monotonically.
+public_test_cmd: "g++ -std=c++20 -O2 -Iinclude tests/public_tests.cpp -o build_pub && ./build_pub"
+private_test_cmd: "g++ -std=c++20 -O2 -Iinclude private_tests/private_tests.cpp -o build_priv && ./build_priv"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 14
+semantic_rules:
+  required_symbols: ["LogEntry", "RaftLog", "append_entries", "commit_index"]
+  forbid_public_test_edits: true

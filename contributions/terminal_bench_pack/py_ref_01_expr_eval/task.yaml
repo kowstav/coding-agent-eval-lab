@@ -1,0 +1,32 @@
+instruction: 'Refactor `expr_eval.py` so `evaluate_expr(expr: str, env: dict[str,
+  float] | None = None) -> float` uses a real tokenizer + recursive-descent AST parser
+  with zero use of `eval`/`exec`.
+
+  Requirements:
+
+  - Support integers/floats, identifiers bound in `env`, binary `+`, `-`, `*`, `/`,
+  right-associative `^` (exponentiation), unary `+`/`-`, and nested parentheses `(...)`.
+
+  - Respect standard precedence: unary +/- > `^` (right-assoc) > `*`/`/` > `+`/`-`.
+  (Wait: unary minus binds looser than `^` or tighter? Standard math `-2^2 = -4`,
+  i.e., `power` binds tighter than unary minus: `(- (2^2)) = -4`, while `(-2)^2 =
+  4`!)
+
+  - Raise `ExprSyntaxError(ValueError)` on malformed syntax or unknown variables,
+  and `ZeroDivisionError` on division by zero.'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: medium
+category: refactoring
+tags:
+- python
+- refactoring
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 20.0
+max_test_timeout_sec: 20.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: b0d9648e56b2730e0aac9bc2cabdf98f7cdf937f8f0d34f4311e3072ddc644b7

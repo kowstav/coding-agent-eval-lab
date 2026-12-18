@@ -1,0 +1,21 @@
+instruction: Optimize `matmul(const double* A, const double* B, double* C, size_t
+  n)` (row-major `n x n` matrices) in `include/matmul.hpp` using `i-k-j` cache-blocked
+  tiling (e.g., tile size 32/64) and row-buffer accumulation so `n = 384` finishes
+  in `< 90 ms` with `-O2` while matching exact numerical parity (within `1e-9`) against
+  reference `A * B`.
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: hard
+category: performance
+tags:
+- cpp
+- performance
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 30.0
+max_test_timeout_sec: 30.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 30
+license: Apache-2.0
+content_sha256: 26473408295512022e5a4433ea67807972a96ff15c58cf6f06c967e51acc55f5

@@ -1,0 +1,4 @@
+[
+  {"id": "mut_flip_side", "file": "src/lib.rs", "target": "if step.sibling_is_left {", "replacement": "if !step.sibling_is_left {"},
+  {"id": "mut_verify_always_true", "file": "src/lib.rs", "target": "cur == expected_root", "replacement": "true"}
+]

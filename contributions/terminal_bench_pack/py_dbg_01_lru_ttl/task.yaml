@@ -1,0 +1,27 @@
+instruction: 'Fix `TTLLRUCache` in `cache.py` so that:
+
+  1. Calling `get(key)` on an expired entry removes it and returns `None` instead
+  of refreshing its LRU position.
+
+  2. Calling `get(key)` on a live entry updates recency (`move_to_end`) so it is NOT
+  evicted before older keys.
+
+  3. `put(key, val, ttl_s)` evicts expired entries BEFORE counting capacity or evicting
+  live LRU keys, uses monotonic clock equality `now >= expires_at` as expired, and
+  validates `capacity > 0` and `ttl_s > 0`.'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: easy
+category: debugging
+tags:
+- python
+- debugging
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 20.0
+max_test_timeout_sec: 20.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: 0e2ffa71b49d929f29716d764d1d4b13499677eda054257844a5b4dae8666980

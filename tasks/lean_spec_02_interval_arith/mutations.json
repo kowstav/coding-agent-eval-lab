@@ -1,0 +1,4 @@
+[
+  {"id": "mut_sorry_ineg", "file": "MainTask.lean", "target": "exact ⟨Int.neg_le_neg hx.2, Int.neg_le_neg hx.1⟩", "replacement": "sorry"},
+  {"id": "mut_wrong_ineg_bounds", "file": "MainTask.lean", "target": "def ineg (a : Interval) : Interval :=\n  { lo := -a.hi, hi := -a.lo, valid := Int.neg_le_neg a.valid }", "replacement": "def ineg (a : Interval) : Interval :=\n  { lo := a.lo, hi := a.hi, valid := a.valid }"}
+]

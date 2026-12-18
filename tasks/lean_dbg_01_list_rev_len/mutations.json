@@ -1,0 +1,4 @@
+[
+  {"id": "mut_sorry_inv", "file": "MainTask.lean", "target": "simp [myReverse, revAppend_eq_reverse_append]", "replacement": "sorry"},
+  {"id": "mut_drop_omega", "file": "MainTask.lean", "target": "simp [revAppend, ih]\n      omega", "replacement": "simp [revAppend]"}
+]

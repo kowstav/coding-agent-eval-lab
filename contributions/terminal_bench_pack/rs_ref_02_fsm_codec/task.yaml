@@ -1,0 +1,26 @@
+instruction: 'Refactor `src/lib.rs` into a stateful streaming TLV decoder (`TlvDecoder`)
+  handling arbitrary chunk fragmentation without panicking:
+
+  - Frame wire format: `[tag: u8][len: u32 big-endian][payload: len bytes]`.
+
+  - Reject frames exceeding `max_frame_len` (`Err(CodecError::FrameTooLarge)`).
+
+  - `feed(&mut self, chunk: &[u8]) -> Result<Vec<Frame>, CodecError>` buffers partial
+  headers and partial payloads across arbitrarily split 1-byte or multi-frame chunks,
+  emitting complete `Frame { tag, payload }` values in order.'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: hard
+category: refactoring
+tags:
+- rust
+- refactoring
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 35.0
+max_test_timeout_sec: 35.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 30
+license: Apache-2.0
+content_sha256: 84f1a8f585242f97253750f4c029202eff7eb3a8cfebc7503359bcd231d1a642

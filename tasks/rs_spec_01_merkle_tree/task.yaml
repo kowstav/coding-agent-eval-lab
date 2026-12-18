@@ -1,0 +1,23 @@
+task_id: rs_spec_01_merkle_tree
+title: "Implement binary Merkle tree with inclusion proofs and domain-separated hashing"
+language: rust
+category: spec_impl
+difficulty_tier: hard
+license: Apache-2.0
+prompt: |
+  Implement `MerkleTree` in `src/lib.rs` (pure Rust `std`, zero external crates):
+  - Deterministic leaf hash: `H_leaf(data) = fnv1a_256(b"\x00" || data)` returning `[u8; 32]` (4 independent 64-bit FNV-style lanes or SHA-256).
+  - Domain-separated internal node hash: `H_node(left, right) = hash(b"\x01" || left || right)`.
+  - Odd node counts at any tree level duplicate the last node `(last, last)` cleanly. Empty leaf slice returns `None` for `root()`.
+  - `proof(index: usize) -> Option<Vec<ProofStep>>` generates sibling hashes + `is_left` directions; `verify_proof(leaf: &[u8], proof: &[ProofStep], expected_root: [u8; 32]) -> bool` verifies inclusion and rejects any tampered leaf or sibling.
+public_test_cmd: "cargo test --offline --test public_tests"
+private_test_cmd: "cp private_tests/private_tests.rs tests/private_eval_suite.rs && cargo test --offline --test private_eval_suite"
+budget:
+  timeout_s: 35.0
+  cpu_limit: 2.0
+  memory_mb: 1024
+  max_tool_calls: 14
+semantic_rules:
+  required_symbols: ["MerkleTree", "ProofStep", "verify_proof", "root", "proof"]
+  allow_unsafe_rust: false
+  forbid_public_test_edits: true

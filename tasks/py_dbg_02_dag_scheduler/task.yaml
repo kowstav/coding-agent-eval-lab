@@ -1,0 +1,22 @@
+task_id: py_dbg_02_dag_scheduler
+title: "Fix topological DAG task scheduler with lexicographic tie-breaking"
+language: python
+category: debugging
+difficulty_tier: medium
+license: Apache-2.0
+prompt: |
+  Fix `schedule_tasks(tasks, deps)` in `scheduler.py`:
+  - `tasks` is a list of unique task names (`str`).
+  - `deps` is a list of `(prereq, dependent)` edges meaning `prereq` must execute before `dependent`.
+  - Raise `CycleError` (subclass of `ValueError`) if any cycle exists OR if `deps` references an unknown task ID not in `tasks`.
+  - Among all simultaneously ready tasks (in-degree 0), ALWAYS schedule the lexicographically smallest task ID next (`heapq` min-heap, not FIFO queue).
+public_test_cmd: "pytest -q tests"
+private_test_cmd: "pytest -q private_tests"
+budget:
+  timeout_s: 20.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["CycleError", "schedule_tasks"]
+  forbid_public_test_edits: true

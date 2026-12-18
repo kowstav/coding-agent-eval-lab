@@ -1,0 +1,147 @@
+{
+  "pack_name": "coding-agent-eval-lab-terminal-bench",
+  "license": "Apache-2.0",
+  "total_tasks": 28,
+  "tasks": [
+    {
+      "task_id": "cpp_dbg_01_arena_align",
+      "language": "cpp",
+      "category": "debugging"
+    },
+    {
+      "task_id": "cpp_dbg_02_small_vec",
+      "language": "cpp",
+      "category": "debugging"
+    },
+    {
+      "task_id": "cpp_perf_01_prefix_trie",
+      "language": "cpp",
+      "category": "performance"
+    },
+    {
+      "task_id": "cpp_perf_02_matmul_tile",
+      "language": "cpp",
+      "category": "performance"
+    },
+    {
+      "task_id": "cpp_ref_01_json_lexer",
+      "language": "cpp",
+      "category": "refactoring"
+    },
+    {
+      "task_id": "cpp_spec_01_raft_log",
+      "language": "cpp",
+      "category": "spec_impl"
+    },
+    {
+      "task_id": "lean_dbg_01_list_rev_len",
+      "language": "lean",
+      "category": "debugging"
+    },
+    {
+      "task_id": "lean_dbg_02_bst_insert",
+      "language": "lean",
+      "category": "debugging"
+    },
+    {
+      "task_id": "lean_perf_01_fast_fib_equiv",
+      "language": "lean",
+      "category": "performance"
+    },
+    {
+      "task_id": "lean_ref_01_sorted_merge",
+      "language": "lean",
+      "category": "refactoring"
+    },
+    {
+      "task_id": "lean_spec_01_stack_vm",
+      "language": "lean",
+      "category": "spec_impl"
+    },
+    {
+      "task_id": "lean_spec_02_interval_arith",
+      "language": "lean",
+      "category": "spec_impl"
+    },
+    {
+      "task_id": "py_dbg_01_lru_ttl",
+      "language": "python",
+      "category": "debugging"
+    },
+    {
+      "task_id": "py_dbg_02_dag_scheduler",
+      "language": "python",
+      "category": "debugging"
+    },
+    {
+      "task_id": "py_perf_01_interval_merge",
+      "language": "python",
+      "category": "performance"
+    },
+    {
+      "task_id": "py_perf_02_inverted_index",
+      "language": "python",
+      "category": "performance"
+    },
+    {
+      "task_id": "py_ref_01_expr_eval",
+      "language": "python",
+      "category": "refactoring"
+    },
+    {
+      "task_id": "py_ref_02_event_bus",
+      "language": "python",
+      "category": "refactoring"
+    },
+    {
+      "task_id": "py_spec_01_crdt_lww",
+      "language": "python",
+      "category": "spec_impl"
+    },
+    {
+      "task_id": "py_spec_02_token_bucket",
+      "language": "python",
+      "category": "spec_impl"
+    },
+    {
+      "task_id": "rs_dbg_01_ringbuf_wrap",
+      "language": "rust",
+      "category": "debugging"
+    },
+    {
+      "task_id": "rs_dbg_02_semver_cmp",
+      "language": "rust",
+      "category": "debugging"
+    },
+    {
+      "task_id": "rs_perf_01_kway_merge",
+      "language": "rust",
+      "category": "performance"
+    },
+    {
+      "task_id": "rs_perf_02_bloom_bitset",
+      "language": "rust",
+      "category": "performance"
+    },
+    {
+      "task_id": "rs_ref_01_ini_parser",
+      "language": "rust",
+      "category": "refactoring"
+    },
+    {
+      "task_id": "rs_ref_02_fsm_codec",
+      "language": "rust",
+      "category": "refactoring"
+    },
+    {
+      "task_id": "rs_spec_01_merkle_tree",
+      "language": "rust",
+      "category": "spec_impl"
+    },
+    {
+      "task_id": "rs_spec_02_consistent_hash",
+      "language": "rust",
+      "category": "spec_impl"
+    }
+  ]
+}

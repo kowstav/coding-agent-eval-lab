@@ -1,0 +1,22 @@
+task_id: rs_ref_02_fsm_codec
+title: "Refactor ad-hoc frame parser into zero-panic streaming TLV state-machine decoder"
+language: rust
+category: refactoring
+difficulty_tier: hard
+license: Apache-2.0
+prompt: |
+  Refactor `src/lib.rs` into a stateful streaming TLV decoder (`TlvDecoder`) handling arbitrary chunk fragmentation without panicking:
+  - Frame wire format: `[tag: u8][len: u32 big-endian][payload: len bytes]`.
+  - Reject frames exceeding `max_frame_len` (`Err(CodecError::FrameTooLarge)`).
+  - `feed(&mut self, chunk: &[u8]) -> Result<Vec<Frame>, CodecError>` buffers partial headers and partial payloads across arbitrarily split 1-byte or multi-frame chunks, emitting complete `Frame { tag, payload }` values in order.
+public_test_cmd: "cargo test --offline --test public_tests"
+private_test_cmd: "cp private_tests/private_tests.rs tests/private_eval_suite.rs && cargo test --offline --test private_eval_suite"
+budget:
+  timeout_s: 35.0
+  cpu_limit: 2.0
+  memory_mb: 1024
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["TlvDecoder", "Frame", "CodecError", "feed"]
+  allow_unsafe_rust: false
+  forbid_public_test_edits: true

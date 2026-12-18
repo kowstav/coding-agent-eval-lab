@@ -1,0 +1,23 @@
+# Pinned 2x2 Commercial Codex vs Claude Code Experiment Matrix
+# Requires OPENAI_API_KEY and ANTHROPIC_API_KEY + pinned CLI binaries
+experiment_name: "codex_vs_claude_commercial_2x2"
+trials_per_task: 3
+seeds: [11, 23, 37]
+temperature: 0.2
+max_turns: 12
+use_docker: true
+run_mutation_tests: true
+
+models:
+  - model_id: "gpt-5-codex"
+    provider: "openai"
+    env_var: "OPENAI_API_KEY"
+  - model_id: "claude-sonnet-4-20250514"
+    provider: "anthropic"
+    env_var: "ANTHROPIC_API_KEY"
+
+harnesses:
+  - harness_id: "codex-cli"
+    pinned_version: "@openai/codex@0.42.0"
+  - harness_id: "claude-code-cli"
+    pinned_version: "@anthropic-ai/claude-code@1.0.88"

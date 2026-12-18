@@ -1,0 +1,4 @@
+[
+  {"id": "mut_no_wraparound", "file": "src/lib.rs", "target": "self.ring.values().next().map(|s| s.as_str())", "replacement": "None"},
+  {"id": "mut_no_remove", "file": "src/lib.rs", "target": "self.ring.retain(|_, v| v != node_id);", "replacement": "let _ = node_id;"}
+]

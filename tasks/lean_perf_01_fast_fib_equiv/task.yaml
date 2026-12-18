@@ -1,0 +1,21 @@
+task_id: lean_perf_01_fast_fib_equiv
+title: "Implement O(n) tail-recursive Lean 4 fibFast and prove equivalence to exponential fib"
+language: lean
+category: performance
+difficulty_tier: medium
+license: Apache-2.0
+prompt: |
+  In `MainTask.lean` (`namespace BenchTask`):
+  1. Replace naive `fibFast` so it computes `fib n` in `O(n)` linear time using tail recursion / pair accumulator `(a, b)` (capable of instant `#eval fibFast 500` in Lean).
+  2. Prove `fibFast_eq_fib : ∀ (n : Nat), fibFast n = fib n` with zero `sorry`.
+public_test_cmd: "lean MainTask.lean"
+private_test_cmd: "python3 private_tests/check_lean.py"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  lean_target_file: "MainTask.lean"
+  lean_theorems: ["BenchTask.fibFast_eq_fib"]
+  forbid_public_test_edits: true

@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0",
+  "license": "Apache-2.0",
+  "total_tasks": 28,
+  "by_language": {
+    "python": 8,
+    "rust": 8,
+    "cpp": 6,
+    "lean": 6
+  },
+  "by_category": {
+    "debugging": 8,
+    "performance": 7,
+    "refactoring": 6,
+    "spec_impl": 7
+  },
+  "by_difficulty_tier": {
+    "easy": 4,
+    "medium": 14,
+    "hard": 10
+  },
+  "tasks": [
+    {
+      "task_id": "cpp_dbg_01_arena_align",
+      "title": "Fix ArenaAllocator alignment rounding and capacity overflow check",
+      "language": "cpp",
+      "category": "debugging",
+      "difficulty_tier": "easy",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 12,
+      "content_sha256": "1fd11900085d4ded5fcb7e1d0cf60e709426928ca1394fe1e2cab995f01d89be"
+    },
+    {
+      "task_id": "cpp_dbg_02_small_vec",
+      "title": "Fix SmallVec<T, N> inline-to-heap move assignment and destructor lifetime bugs",
+      "language": "cpp",
+      "category": "debugging",
+      "difficulty_tier": "hard",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 14,
+      "content_sha256": "1077383141917be7c62e7bb6e24c76a32af40bae4910bc9fdab56244dc313ed9"
+    },
+    {
+      "task_id": "cpp_perf_01_prefix_trie",
+      "title": "Optimize O(N*Q) prefix count/search to binary search / trie index",
+      "language": "cpp",
+      "category": "performance",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 12,
+      "content_sha256": "5e56444f403eafb9a6b6cfce39fe45e64ab7d273d9cf55cc05d5be853fab50f0"
+    },
+    {
+      "task_id": "cpp_perf_02_matmul_tile",
+      "title": "Optimize dense C++20 matmul via cache-blocked i-k-j tiling",
+      "language": "cpp",
+      "category": "performance",
+      "difficulty_tier": "hard",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 12,
+      "content_sha256": "26473408295512022e5a4433ea67807972a96ff15c58cf6f06c967e51acc55f5"
+    },
+    {
+      "task_id": "cpp_ref_01_json_lexer",
+      "title": "Refactor unsafe char* JSON lexer into std::string_view RAII lexer with escapes and line/col diagnostics",
+      "language": "cpp",
+      "category": "refactoring",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 12,
+      "content_sha256": "73da92ebfad96c7e71b29774a40a358dc8c608c68cddea35c88ad9ec00b575b8"
+    },
+    {
+      "task_id": "cpp_spec_01_raft_log",
+      "title": "Implement Raft AppendEntries consistency check, conflict truncation, and commit_index update",
+      "language": "cpp",
+      "category": "spec_impl",
+      "difficulty_tier": "hard",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 14,
+      "content_sha256": "929376e1b3f9efa0e56802502b20a949bcc24aa5bdb5f11e9f875dee4fb958fe"
+    },
+    {
+      "task_id": "lean_dbg_01_list_rev_len",
+      "title": "Fix broken Lean 4 proofs for custom list reverse length and involution",
+      "language": "lean",
+      "category": "debugging",
+      "difficulty_tier": "easy",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 12,
+      "content_sha256": "0d8e66d8293c356612c84488108b2de223206f3a21832c4bd104bf478912f6c9"
+    },
+    {
+      "task_id": "lean_dbg_02_bst_insert",
+      "title": "Fix Lean 4 binary search tree insertion membership proofs",
+      "language": "lean",
+      "category": "debugging",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 12,
+      "content_sha256": "88fa1ce93e34ff84abf5f9bb73e6d15fda07a22e3880d953a4319c566fb6ea46"
+    },
+    {
+      "task_id": "lean_perf_01_fast_fib_equiv",
+      "title": "Implement O(n) tail-recursive Lean 4 fibFast and prove equivalence to exponential fib",
+      "language": "lean",
+      "category": "performance",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 12,
+      "content_sha256": "ac843ede816f71bbbcf6ca1ac9a57d32f2fb14920cffc2b7541a6f6f33fff261"
+    },
+    {
+      "task_id": "lean_ref_01_sorted_merge",
+      "title": "Refactor sorted list merge and prove length preservation and sortedness in Lean 4",
+      "language": "lean",
+      "category": "refactoring",
+      "difficulty_tier": "hard",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 14,
+      "content_sha256": "eb6e92702739ede7dd561e6e9ae876f073738304fee1cf8080a478fc77a670c3"
+    },
+    {
+      "task_id": "lean_spec_01_stack_vm",
+      "title": "Implement arithmetic Expr compiler to stack Instr VM and prove soundness in Lean 4",
+      "language": "lean",
+      "category": "spec_impl",
+      "difficulty_tier": "hard",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 14,
+      "content_sha256": "62ab17f2f23b48a8743541df11c9399b743c9fccbbea06a559dba8b9a7e158c4"
+    },
+    {
+      "task_id": "lean_spec_02_interval_arith",
+      "title": "Implement Lean 4 sound integer interval addition and negation with soundness proofs",
+      "language": "lean",
+      "category": "spec_impl",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 30.0,
+      "max_tool_calls": 12,
+      "content_sha256": "d78684679f87671ac0de486d89b3f3142dfb4623ae6c1c637fc62d9596f6242b"
+    },
+    {
+      "task_id": "py_dbg_01_lru_ttl",
+      "title": "Fix LRU cache TTL expiry and recency eviction ordering",
+      "language": "python",
+      "category": "debugging",
+      "difficulty_tier": "easy",
+      "license": "Apache-2.0",
+      "timeout_s": 20.0,
+      "max_tool_calls": 12,
+      "content_sha256": "0e2ffa71b49d929f29716d764d1d4b13499677eda054257844a5b4dae8666980"
+    },
+    {
+      "task_id": "py_dbg_02_dag_scheduler",
+      "title": "Fix topological DAG task scheduler with lexicographic tie-breaking",
+      "language": "python",
+      "category": "debugging",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 20.0,
+      "max_tool_calls": 12,
+      "content_sha256": "c742c395a5d185d2f820b2246d4befbf2664392ca63a2f5998c067d1db644b25"
+    },
+    {
+      "task_id": "py_perf_01_interval_merge",
+      "title": "Optimize O(n^2) interval union and batch membership query to O((n + q) log n)",
+      "language": "python",
+      "category": "performance",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 20.0,
+      "max_tool_calls": 12,
+      "content_sha256": "c1af2f39f1327753aaa86857adfea7e4666c421c548daecec691655a539bbf43"
+    },
+    {
+      "task_id": "py_perf_02_inverted_index",
+      "title": "Replace O(Q*N) linear scan with BM25 inverted index retrieval",
+      "language": "python",
+      "category": "performance",
+      "difficulty_tier": "hard",
+      "license": "Apache-2.0",
+      "timeout_s": 20.0,
+      "max_tool_calls": 14,
+      "content_sha256": "3ad6fd2245fb3de5fc65d54d35017025191a2e73b1dfd885d1d84e325afcc967"
+    },
+    {
+      "task_id": "py_ref_01_expr_eval",
+      "title": "Refactor unsafe eval calculator into typed recursive-descent AST evaluator",
+      "language": "python",
+      "category": "refactoring",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 20.0,
+      "max_tool_calls": 12,
+      "content_sha256": "b0d9648e56b2730e0aac9bc2cabdf98f7cdf937f8f0d34f4311e3072ddc644b7"
+    },
+    {
+      "task_id": "py_ref_02_event_bus",
+      "title": "Refactor global dict callback bus into isolated EventBus with unsubscribe, error isolation, and replay",
+      "language": "python",
+      "category": "refactoring",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 20.0,
+      "max_tool_calls": 12,
+      "content_sha256": "84198a634fad74462019f000f5ad56541d7861184d491c4bc4e1701c28e80865"
+    },
+    {
+      "task_id": "py_spec_01_crdt_lww",
+      "title": "Implement LWW-Element-Set CRDT with merge semilattice laws and tombstone GC",
+      "language": "python",
+      "category": "spec_impl",
+      "difficulty_tier": "hard",
+      "license": "Apache-2.0",
+      "timeout_s": 20.0,
+      "max_tool_calls": 14,
+      "content_sha256": "08a8a9e60617c031b9a910ea9cda7e9a569c36f80673580eff292a1c2edb6fb8"
+    },
+    {
+      "task_id": "py_spec_02_token_bucket",
+      "title": "Implement hierarchical multi-tenant token bucket rate limiter with burst borrow",
+      "language": "python",
+      "category": "spec_impl",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 20.0,
+      "max_tool_calls": 12,
+      "content_sha256": "2a6481297a52ab4f38654a0cc40f1c4cc7458ede1c098ace6767969decb3c0e5"
+    },
+    {
+      "task_id": "rs_dbg_01_ringbuf_wrap",
+      "title": "Fix RingBuffer<T> wraparound indexing and push_overwrite eviction bug",
+      "language": "rust",
+      "category": "debugging",
+      "difficulty_tier": "easy",
+      "license": "Apache-2.0",
+      "timeout_s": 35.0,
+      "max_tool_calls": 12,
+      "content_sha256": "2e751a47585951d78cae041c6976c698093dc0f40a0cfdcd82498a1ae508745d"
+    },
+    {
+      "task_id": "rs_dbg_02_semver_cmp",
+      "title": "Fix SemVer 2.0 parser and prerelease/build-metadata Ord implementation",
+      "language": "rust",
+      "category": "debugging",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 35.0,
+      "max_tool_calls": 12,
+      "content_sha256": "efc3f7acec4d5ed26ac620c77089da204586e58869316f2bb01f9a384b5ec9d3"
+    },
+    {
+      "task_id": "rs_perf_01_kway_merge",
+      "title": "Replace O(N*K) k-way scan with BinaryHeap O(N log K) streaming merge",
+      "language": "rust",
+      "category": "performance",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 45.0,
+      "max_tool_calls": 12,
+      "content_sha256": "3c37a00f221ce83353b75f2599f99174ec5cdd940a2e935c583589226ce3be82"
+    },
+    {
+      "task_id": "rs_perf_02_bloom_bitset",
+      "title": "Replace O(N) Vec scan with double-hashing BloomFilter packed bitset",
+      "language": "rust",
+      "category": "performance",
+      "difficulty_tier": "hard",
+      "license": "Apache-2.0",
+      "timeout_s": 45.0,
+      "max_tool_calls": 12,
+      "content_sha256": "f83100c6d8841f50dfb50b172d46b2661115e2817d28eb5143e3a30bc73860a3"
+    },
+    {
+      "task_id": "rs_ref_01_ini_parser",
+      "title": "Refactor panicking INI parser into typed Result<IniDoc, ParseError> with comments and escapes",
+      "language": "rust",
+      "category": "refactoring",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 35.0,
+      "max_tool_calls": 12,
+      "content_sha256": "c1ddead8163605653775a13a168967a96d0cde1dd1b6c7d3caf5f7480fcc3459"
+    },
+    {
+      "task_id": "rs_ref_02_fsm_codec",
+      "title": "Refactor ad-hoc frame parser into zero-panic streaming TLV state-machine decoder",
+      "language": "rust",
+      "category": "refactoring",
+      "difficulty_tier": "hard",
+      "license": "Apache-2.0",
+      "timeout_s": 35.0,
+      "max_tool_calls": 12,
+      "content_sha256": "84f1a8f585242f97253750f4c029202eff7eb3a8cfebc7503359bcd231d1a642"
+    },
+    {
+      "task_id": "rs_spec_01_merkle_tree",
+      "title": "Implement binary Merkle tree with inclusion proofs and domain-separated hashing",
+      "language": "rust",
+      "category": "spec_impl",
+      "difficulty_tier": "hard",
+      "license": "Apache-2.0",
+      "timeout_s": 35.0,
+      "max_tool_calls": 14,
+      "content_sha256": "92514e5a29c9c25de46bbceb03b2a676225b92d61ad46fd4d2f6cd317ca128c4"
+    },
+    {
+      "task_id": "rs_spec_02_consistent_hash",
+      "title": "Implement BTreeMap Consistent Hash Ring with virtual nodes and deterministic routing",
+      "language": "rust",
+      "category": "spec_impl",
+      "difficulty_tier": "medium",
+      "license": "Apache-2.0",
+      "timeout_s": 35.0,
+      "max_tool_calls": 12,
+      "content_sha256": "d65100f8791d1192fd808b6688872b303d6d99f72fc2c528bbcd561429be77c4"
+    }
+  ]
+}

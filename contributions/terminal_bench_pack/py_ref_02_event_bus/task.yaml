@@ -1,0 +1,29 @@
+instruction: 'Refactor `event_bus.py` so `EventBus(replay_capacity: int = 0)` eliminates
+  shared mutable module globals (`_GLOBAL_SUBS`) and provides:
+
+  - `subscribe(topic: str, fn: Callable[[Any], None], replay_last: bool = False) ->
+  Callable[[], None]` returning an idempotent unsubscribe handle; if `replay_last=True`,
+  immediately delivers buffered past events for `topic` in order to the new subscriber.
+
+  - `publish(topic: str, payload: Any) -> int` returning count of successful deliveries.
+  Exceptions raised by one handler must NOT prevent subsequent handlers from receiving
+  the event, and handler failures are recorded in `bus.errors` (`list[tuple[str, Exception]]`).
+
+  - `history(topic: str) -> list[Any]` keeping at most `replay_capacity` recent payloads
+  per topic (`deque(maxlen=replay_capacity)`).'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: medium
+category: refactoring
+tags:
+- python
+- refactoring
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 20.0
+max_test_timeout_sec: 20.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: 84198a634fad74462019f000f5ad56541d7861184d491c4bc4e1701c28e80865

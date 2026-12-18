@@ -1,0 +1,4 @@
+[
+  {"id": "mut_non_atomic_debit", "file": "rate_limiter.py", "target": "if self._global.tokens + 1e-12 < cost or tb.tokens + 1e-12 < cost:\n            return False", "replacement": "tb.tokens -= cost\n        if self._global.tokens + 1e-12 < cost or tb.tokens + 1e-12 < 0:\n            return False"},
+  {"id": "mut_no_refill", "file": "rate_limiter.py", "target": "self._global.refill(now)", "replacement": "pass"}
+]

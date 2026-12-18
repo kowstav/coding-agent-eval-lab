@@ -1,0 +1,22 @@
+instruction: "In `MainTask.lean` (`namespace BenchTask`), refactor and complete the\
+  \ `IsSorted` predicate, `mergeSorted : List Nat \u2192 List Nat \u2192 List Nat`,\
+  \ and prove without `sorry`:\n- `mergeSorted_length : \u2200 (xs ys : List Nat),\
+  \ (mergeSorted xs ys).length = xs.length + ys.length`\n- `mergeSorted_sorted : \u2200\
+  \ (xs ys : List Nat), IsSorted xs \u2192 IsSorted ys \u2192 IsSorted (mergeSorted\
+  \ xs ys)`"
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: hard
+category: refactoring
+tags:
+- lean
+- refactoring
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 30.0
+max_test_timeout_sec: 30.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 30
+license: Apache-2.0
+content_sha256: eb6e92702739ede7dd561e6e9ae876f073738304fee1cf8080a478fc77a670c3

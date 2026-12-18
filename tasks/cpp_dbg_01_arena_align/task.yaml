@@ -1,0 +1,21 @@
+task_id: cpp_dbg_01_arena_align
+title: "Fix ArenaAllocator alignment rounding and capacity overflow check"
+language: cpp
+category: debugging
+difficulty_tier: easy
+license: Apache-2.0
+prompt: |
+  Fix `ArenaAllocator` in `include/arena.hpp`:
+  - `alloc(size_t bytes, size_t align)` must validate that `align` is a power of two (`align > 0 && (align & (align - 1)) == 0`, throwing `std::invalid_argument` otherwise).
+  - Round `offset_` UP to a multiple of `align` (`(offset_ + align - 1) & ~(align - 1)`), NOT down or unaligned.
+  - Check overflow safely (`aligned > cap_ || bytes > cap_ - aligned`) and return `nullptr` cleanly instead of advancing `offset_` past `cap_`.
+public_test_cmd: "g++ -std=c++20 -O2 -Iinclude tests/public_tests.cpp -o build_pub && ./build_pub"
+private_test_cmd: "g++ -std=c++20 -O2 -Iinclude private_tests/private_tests.cpp -o build_priv && ./build_priv"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["ArenaAllocator", "alloc", "reset", "used"]
+  forbid_public_test_edits: true

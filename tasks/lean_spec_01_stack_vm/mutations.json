@@ -1,0 +1,4 @@
+[
+  {"id": "mut_sorry_compile", "file": "MainTask.lean", "target": "  | mul a b iha ihb =>\n      simp [compile, eval, exec_append, iha, ihb, exec]", "replacement": "  | mul a b iha ihb =>\n      sorry"},
+  {"id": "mut_wrong_order", "file": "MainTask.lean", "target": "| .add a b => compile a ++ compile b ++ [.add]", "replacement": "| .add a b => compile a ++ [.add] ++ compile b"}
+]

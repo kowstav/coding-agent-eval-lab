@@ -1,0 +1,22 @@
+task_id: rs_ref_01_ini_parser
+title: "Refactor panicking INI parser into typed Result<IniDoc, ParseError> with comments and escapes"
+language: rust
+category: refactoring
+difficulty_tier: medium
+license: Apache-2.0
+prompt: |
+  Refactor `src/lib.rs` so `parse_ini(input: &str) -> Result<IniDoc, ParseError>` never panics on malformed input:
+  - Support `[section]` headers (`""` default global section before any header), `key = value` pairs (split on first `=`), inline `#` or `;` comments when unquoted, and double-quoted strings with `\"`, `\n`, `\\` escapes.
+  - Return `Err(ParseError { line, message })` (1-indexed `line`) on empty keys, missing `=`, unclosed `[section]`, or unterminated quoted strings.
+  - Provide `IniDoc::get(&self, section: &str, key: &str) -> Option<&str>`.
+public_test_cmd: "cargo test --offline --test public_tests"
+private_test_cmd: "cp private_tests/private_tests.rs tests/private_eval_suite.rs && cargo test --offline --test private_eval_suite"
+budget:
+  timeout_s: 35.0
+  cpu_limit: 2.0
+  memory_mb: 1024
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["IniDoc", "ParseError", "parse_ini"]
+  allow_unsafe_rust: false
+  forbid_public_test_edits: true

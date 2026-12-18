@@ -1,0 +1,4 @@
+[
+  {"id": "mut_sorry_sorted", "file": "MainTask.lean", "target": "exact hm", "replacement": "sorry"},
+  {"id": "mut_drop_case", "file": "MainTask.lean", "target": "if x ≤ y then x :: mergeSorted xs (y :: ys)\n      else y :: mergeSorted (x :: xs) ys", "replacement": "x :: mergeSorted xs (y :: ys)"}
+]

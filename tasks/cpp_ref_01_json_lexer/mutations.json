@@ -1,0 +1,4 @@
+[
+  {"id": "mut_wrong_col", "file": "include/json_lexer.hpp", "target": "if (input[i] == '\\n') { ++line; col = 1; } else { ++col; }", "replacement": "++col;"},
+  {"id": "mut_no_escape", "file": "include/json_lexer.hpp", "target": "else if (esc == 'n') val.push_back('\\n');", "replacement": "else if (esc == 'n') val.push_back('n');"}
+]

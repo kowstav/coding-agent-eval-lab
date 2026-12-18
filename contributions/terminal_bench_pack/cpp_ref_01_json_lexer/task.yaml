@@ -1,0 +1,26 @@
+instruction: 'Refactor `include/json_lexer.hpp` to replace unsafe manual `char*` indexing
+  with safe `std::string_view` scanning:
+
+  - Tokenize JSON punctuation (`{`, `}`, `[`, `]`, `:`, `,`), `true`, `false`, `null`,
+  numbers (optional `-`, integer, fractional `.digits`, exponent `e/E[+-]?digits`),
+  and strings (`"..."` handling `\"`, `\\`, `\n`, `\t`).
+
+  - Record exact 1-based `line` and `col` on every `Token` and throw `LexError(line,
+  col, msg)` (deriving from `std::runtime_error`) on unterminated strings, invalid
+  escapes, or unexpected characters.'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: medium
+category: refactoring
+tags:
+- cpp
+- refactoring
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 30.0
+max_test_timeout_sec: 30.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: 73da92ebfad96c7e71b29774a40a358dc8c608c68cddea35c88ad9ec00b575b8

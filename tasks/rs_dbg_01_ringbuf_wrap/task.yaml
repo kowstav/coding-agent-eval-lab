@@ -1,0 +1,24 @@
+task_id: rs_dbg_01_ringbuf_wrap
+title: "Fix RingBuffer<T> wraparound indexing and push_overwrite eviction bug"
+language: rust
+category: debugging
+difficulty_tier: easy
+license: Apache-2.0
+prompt: |
+  Fix `RingBuffer<T>` in `src/lib.rs`:
+  - `new(cap)` creates a fixed-capacity ring buffer (`cap > 0`, panic on `cap == 0`).
+  - `push_overwrite(val) -> Option<T>`: appends `val`; when full, overwrites and returns the oldest evicted element (`Some(old)`), advancing `head`.
+  - `pop() -> Option<T>` removes and returns the oldest element.
+  - `peek_nth(idx) -> Option<&T>` indexes from oldest (`0`) to newest (`len - 1`).
+  - `drain_vec() -> Vec<T>` drains all elements in FIFO order leaving the buffer empty.
+public_test_cmd: "cargo test --offline --test public_tests"
+private_test_cmd: "cp private_tests/private_tests.rs tests/private_eval_suite.rs && cargo test --offline --test private_eval_suite"
+budget:
+  timeout_s: 35.0
+  cpu_limit: 2.0
+  memory_mb: 1024
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["RingBuffer", "push_overwrite", "pop", "peek_nth", "drain_vec"]
+  allow_unsafe_rust: false
+  forbid_public_test_edits: true

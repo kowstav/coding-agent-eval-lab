@@ -1,0 +1,4 @@
+[
+  {"id": "mut_sorry_self", "file": "MainTask.lean", "target": "subst heq\n          simp [h1, h2, Tree.mem]", "replacement": "sorry"},
+  {"id": "mut_wrong_branch", "file": "MainTask.lean", "target": "if x < v then .node (Tree.insert x l) v r", "replacement": "if x <= v then .node (Tree.insert x l) v r"}
+]

@@ -1,0 +1,5 @@
+[package]
+name = "rs_ref_02_fsm_codec"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"

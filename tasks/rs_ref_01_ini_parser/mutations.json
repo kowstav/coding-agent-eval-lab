@@ -1,0 +1,4 @@
+[
+  {"id": "mut_1_based_line", "file": "src/lib.rs", "target": "let line_no = idx + 1;", "replacement": "let line_no = idx;"},
+  {"id": "mut_no_comment_strip", "file": "src/lib.rs", "target": "if ch == '#' || ch == ';' {", "replacement": "if false && (ch == '#' || ch == ';') {"}
+]

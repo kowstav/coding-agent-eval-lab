@@ -1,0 +1,21 @@
+task_id: lean_dbg_02_bst_insert
+title: "Fix Lean 4 binary search tree insertion membership proofs"
+language: lean
+category: debugging
+difficulty_tier: medium
+license: Apache-2.0
+prompt: |
+  Fix the proofs in `MainTask.lean` inside `namespace BenchTask` without `sorry`, `admit`, or custom axioms:
+  - `mem_insert_self : ∀ (k : Nat) (t : Tree), Tree.mem k (Tree.insert k t) = true`
+  - `mem_insert_other : ∀ (k x : Nat) (t : Tree), k ≠ x → Tree.mem k (Tree.insert x t) = Tree.mem k t`
+public_test_cmd: "lean MainTask.lean"
+private_test_cmd: "python3 private_tests/check_lean.py"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  lean_target_file: "MainTask.lean"
+  lean_theorems: ["BenchTask.mem_insert_self", "BenchTask.mem_insert_other"]
+  forbid_public_test_edits: true

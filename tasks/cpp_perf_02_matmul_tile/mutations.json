@@ -1,0 +1,4 @@
+[
+  {"id": "mut_no_zero_init", "file": "include/matmul.hpp", "target": "std::fill(C, C + n * n, 0.0);", "replacement": "// dirty C output"},
+  {"id": "mut_wrong_accum", "file": "include/matmul.hpp", "target": "c_row[j] += a_ik * b_row[j];", "replacement": "c_row[j] = a_ik * b_row[j];"}
+]

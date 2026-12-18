@@ -1,0 +1,4 @@
+[
+  {"id": "mut_skip_next_push", "file": "src/lib.rs", "target": "if nxt < lists[k].len() {\n            heap.push(Reverse((lists[k][nxt], k, nxt)));\n        }", "replacement": "let _ = nxt;"},
+  {"id": "mut_wrong_order", "file": "src/lib.rs", "target": "let mut heap: BinaryHeap<Reverse<(i64, usize, usize)>>", "replacement": "// max-order break\n    let mut heap: BinaryHeap<Reverse<(i64, usize, usize)>>"}
+]

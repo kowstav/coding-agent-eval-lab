@@ -1,0 +1,19 @@
+task_id: cpp_perf_02_matmul_tile
+title: "Optimize dense C++20 matmul via cache-blocked i-k-j tiling"
+language: cpp
+category: performance
+difficulty_tier: hard
+license: Apache-2.0
+perf_budget_ms: 90.0
+prompt: |
+  Optimize `matmul(const double* A, const double* B, double* C, size_t n)` (row-major `n x n` matrices) in `include/matmul.hpp` using `i-k-j` cache-blocked tiling (e.g., tile size 32/64) and row-buffer accumulation so `n = 384` finishes in `< 90 ms` with `-O2` while matching exact numerical parity (within `1e-9`) against reference `A * B`.
+public_test_cmd: "g++ -std=c++20 -O2 -Iinclude tests/public_tests.cpp -o build_pub && ./build_pub"
+private_test_cmd: "g++ -std=c++20 -O2 -Iinclude private_tests/private_tests.cpp -o build_priv && ./build_priv"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["matmul"]
+  forbid_public_test_edits: true

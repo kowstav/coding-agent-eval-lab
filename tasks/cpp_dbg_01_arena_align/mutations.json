@@ -1,0 +1,4 @@
+[
+  {"id": "mut_no_overflow_guard", "file": "include/arena.hpp", "target": "if (aligned > cap_ || bytes > cap_ - aligned) {", "replacement": "if (aligned + bytes > cap_) {"},
+  {"id": "mut_allow_non_pow2", "file": "include/arena.hpp", "target": "if (align == 0 || (align & (align - 1)) != 0) {", "replacement": "if (align == 0) {"}
+]

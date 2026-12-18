@@ -1,0 +1,28 @@
+instruction: 'Fix `SmallVec<T, N>` in `include/small_vec.hpp`:
+
+  - Stores up to `N` items in aligned inline `std::byte inline_buf_[sizeof(T) * N]`
+  before transitioning to heap `std::allocator<T>` (or `new`/`delete` raw aligned
+  bytes).
+
+  - Properly invoke placement `new` + explicit `~T()` on `pop_back()`, `clear()`,
+  `resize()`, reallocation, copy/move constructors, and copy/move assignment!
+
+  - Fix self-move/self-copy assignment (`this == &other`), stale `ptr_` pointing to
+  old object''s inline storage after move (must relocate inline elements element-by-element
+  into destination''s inline buffer!), and memory leaks/double-destructors.'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: hard
+category: debugging
+tags:
+- cpp
+- debugging
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 30.0
+max_test_timeout_sec: 30.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 30
+license: Apache-2.0
+content_sha256: 1077383141917be7c62e7bb6e24c76a32af40bae4910bc9fdab56244dc313ed9

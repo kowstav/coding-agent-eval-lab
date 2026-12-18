@@ -1,0 +1,22 @@
+instruction: "Fix the broken proofs in `MainTask.lean` inside `namespace BenchTask`\
+  \ without using `sorry`, `admit`, or custom axioms:\n- Complete `revAppend_length\
+  \ : \u2200 (xs acc : List \u03B1), (revAppend xs acc).length = xs.length + acc.length`\n\
+  - Complete `myReverse_length : \u2200 (xs : List \u03B1), (myReverse xs).length\
+  \ = xs.length`\n- Complete `myReverse_inv : \u2200 (xs : List \u03B1), myReverse\
+  \ (myReverse xs) = xs`"
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: easy
+category: debugging
+tags:
+- lean
+- debugging
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 30.0
+max_test_timeout_sec: 30.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: 0d8e66d8293c356612c84488108b2de223206f3a21832c4bd104bf478912f6c9

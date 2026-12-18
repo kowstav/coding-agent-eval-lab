@@ -1,0 +1,22 @@
+task_id: py_ref_01_expr_eval
+title: "Refactor unsafe eval calculator into typed recursive-descent AST evaluator"
+language: python
+category: refactoring
+difficulty_tier: medium
+license: Apache-2.0
+prompt: |
+  Refactor `expr_eval.py` so `evaluate_expr(expr: str, env: dict[str, float] | None = None) -> float` uses a real tokenizer + recursive-descent AST parser with zero use of `eval`/`exec`.
+  Requirements:
+  - Support integers/floats, identifiers bound in `env`, binary `+`, `-`, `*`, `/`, right-associative `^` (exponentiation), unary `+`/`-`, and nested parentheses `(...)`.
+  - Respect standard precedence: unary +/- > `^` (right-assoc) > `*`/`/` > `+`/`-`. (Wait: unary minus binds looser than `^` or tighter? Standard math `-2^2 = -4`, i.e., `power` binds tighter than unary minus: `(- (2^2)) = -4`, while `(-2)^2 = 4`!)
+  - Raise `ExprSyntaxError(ValueError)` on malformed syntax or unknown variables, and `ZeroDivisionError` on division by zero.
+public_test_cmd: "pytest -q tests"
+private_test_cmd: "pytest -q private_tests"
+budget:
+  timeout_s: 20.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["ExprSyntaxError", "evaluate_expr"]
+  forbid_public_test_edits: true

@@ -1,0 +1,22 @@
+task_id: py_perf_02_inverted_index
+title: "Replace O(Q*N) linear scan with BM25 inverted index retrieval"
+language: python
+category: performance
+difficulty_tier: hard
+license: Apache-2.0
+perf_budget_ms: 500.0
+prompt: |
+  Optimize `InvertedSearchIndex` in `search_index.py` using postings lists (inverted index) instead of scanning all documents per query.
+  - Lowercase ASCII alphanumeric tokenization (`re.findall(r"[a-z0-9]+", text.lower())`).
+  - Rank matching documents by BM25 (`k1=1.5, b=0.75`, `idf = log(1 + (N - df + 0.5)/(df + 0.5))`), returning `(doc_id, score)` sorted by `(-score, doc_id)` up to `top_k`.
+  - Must pass parity tests AND answer 400 queries over 4,000 documents in under 500 ms.
+public_test_cmd: "pytest -q tests"
+private_test_cmd: "pytest -q private_tests"
+budget:
+  timeout_s: 20.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 14
+semantic_rules:
+  required_symbols: ["InvertedSearchIndex", "query"]
+  forbid_public_test_edits: true

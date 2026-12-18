@@ -1,0 +1,20 @@
+task_id: cpp_ref_01_json_lexer
+title: "Refactor unsafe char* JSON lexer into std::string_view RAII lexer with escapes and line/col diagnostics"
+language: cpp
+category: refactoring
+difficulty_tier: medium
+license: Apache-2.0
+prompt: |
+  Refactor `include/json_lexer.hpp` to replace unsafe manual `char*` indexing with safe `std::string_view` scanning:
+  - Tokenize JSON punctuation (`{`, `}`, `[`, `]`, `:`, `,`), `true`, `false`, `null`, numbers (optional `-`, integer, fractional `.digits`, exponent `e/E[+-]?digits`), and strings (`"..."` handling `\"`, `\\`, `\n`, `\t`).
+  - Record exact 1-based `line` and `col` on every `Token` and throw `LexError(line, col, msg)` (deriving from `std::runtime_error`) on unterminated strings, invalid escapes, or unexpected characters.
+public_test_cmd: "g++ -std=c++20 -O2 -Iinclude tests/public_tests.cpp -o build_pub && ./build_pub"
+private_test_cmd: "g++ -std=c++20 -O2 -Iinclude private_tests/private_tests.cpp -o build_priv && ./build_priv"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["Token", "TokenKind", "LexError", "lex_json"]
+  forbid_public_test_edits: true

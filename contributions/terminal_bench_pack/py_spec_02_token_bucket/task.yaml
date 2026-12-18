@@ -1,0 +1,24 @@
+instruction: "Implement `HierarchicalRateLimiter` in `rate_limiter.py`:\n- Shared\
+  \ global bucket `(global_cap, global_refill_per_s)` initialized full at `clock()`.\n\
+  - Per-tenant buckets registered via `configure_tenant(tenant_id, capacity, refill_per_s)`\
+  \ (initially full).\n- `allow(tenant_id: str, cost: float = 1.0) -> bool`:\n  1.\
+  \ Refill both global and tenant buckets up to their capacities using `dt = max(0.0,\
+  \ now - last_ts)`.\n  2. Require BOTH global bucket AND tenant bucket to have `>=\
+  \ cost` tokens BEFORE deducting from either (atomic no-partial-debit!).\n  3. Unknown\
+  \ `tenant_id` raises `KeyError`; non-positive `cost` raises `ValueError`."
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: medium
+category: spec_impl
+tags:
+- python
+- spec_impl
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 20.0
+max_test_timeout_sec: 20.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: 2a6481297a52ab4f38654a0cc40f1c4cc7458ede1c098ace6767969decb3c0e5

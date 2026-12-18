@@ -1,0 +1,4 @@
+[
+  {"id": "mut_blind_truncate", "file": "include/raft_log.hpp", "target": "while (k < entries.size() && insert_at < entries_.size()) {", "replacement": "entries_.resize(insert_at);\n        while (false && k < entries.size() && insert_at < entries_.size()) {"},
+  {"id": "mut_commit_regress", "file": "include/raft_log.hpp", "target": "commit_index_ = std::max(commit_index_, std::min(leader_commit, entries_.size()));", "replacement": "commit_index_ = std::min(leader_commit, entries_.size());"}
+]

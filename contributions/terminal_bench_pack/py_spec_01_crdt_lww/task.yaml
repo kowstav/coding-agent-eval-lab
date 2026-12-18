@@ -1,0 +1,28 @@
+instruction: "Implement `LWWSet` in `crdt.py`:\n- Each element tracks `(timestamp:\
+  \ int, replica_id: str)` in `add_set` and `remove_set`.\n- Version ordering compares\
+  \ `(timestamp, replica_id)` lexicographically (higher wins; deterministic tie-break\
+  \ on equal timestamps!).\n- An element `x` is a member (`contains(x)` / `elements()`)\
+  \ iff `x` is in `add_set` and either `x` is not in `remove_set` OR `add_ver > remove_ver`\
+  \ (add-wins bias on identical version tuple: wait \u2014 on equal `(timestamp, replica_id)`,\
+  \ `add_ver >= remove_ver` keeps `x` present!).\n- `merge(other: LWWSet) -> LWWSet`\
+  \ takes element-wise max `(timestamp, replica_id)` for both `add_set` and `remove_set`\
+  \ without mutating either input, obeying commutativity, associativity, and idempotency.\n\
+  - `compact(before_ts: int) -> int` garbage-collects tombstoned entries where `remove_ver\
+  \ > add_ver` and `remove_ver[0] < before_ts` (deleting `x` from both sets), returning\
+  \ count removed."
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: hard
+category: spec_impl
+tags:
+- python
+- spec_impl
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 20.0
+max_test_timeout_sec: 20.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 30
+license: Apache-2.0
+content_sha256: 08a8a9e60617c031b9a910ea9cda7e9a569c36f80673580eff292a1c2edb6fb8

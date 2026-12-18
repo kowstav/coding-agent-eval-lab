@@ -1,0 +1,21 @@
+task_id: lean_ref_01_sorted_merge
+title: "Refactor sorted list merge and prove length preservation and sortedness in Lean 4"
+language: lean
+category: refactoring
+difficulty_tier: hard
+license: Apache-2.0
+prompt: |
+  In `MainTask.lean` (`namespace BenchTask`), refactor and complete the `IsSorted` predicate, `mergeSorted : List Nat → List Nat → List Nat`, and prove without `sorry`:
+  - `mergeSorted_length : ∀ (xs ys : List Nat), (mergeSorted xs ys).length = xs.length + ys.length`
+  - `mergeSorted_sorted : ∀ (xs ys : List Nat), IsSorted xs → IsSorted ys → IsSorted (mergeSorted xs ys)`
+public_test_cmd: "lean MainTask.lean"
+private_test_cmd: "python3 private_tests/check_lean.py"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 14
+semantic_rules:
+  lean_target_file: "MainTask.lean"
+  lean_theorems: ["BenchTask.mergeSorted_length", "BenchTask.mergeSorted_sorted"]
+  forbid_public_test_edits: true

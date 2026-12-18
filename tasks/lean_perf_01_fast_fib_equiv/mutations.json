@@ -1,0 +1,4 @@
+[
+  {"id": "mut_slow_fib", "file": "MainTask.lean", "target": "def fibFast (n : Nat) : Nat :=\n  fibAux n 0 1", "replacement": "def fibFast (n : Nat) : Nat :=\n  fib n"},
+  {"id": "mut_sorry_eq", "file": "MainTask.lean", "target": "exact h", "replacement": "sorry"}
+]

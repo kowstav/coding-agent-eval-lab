@@ -1,0 +1,4 @@
+[
+  {"id": "mut_always_true", "file": "src/lib.rs", "target": "return false;", "replacement": "return true;"},
+  {"id": "mut_single_bit_only", "file": "src/lib.rs", "target": "self.words[bit >> 6] |= 1u64 << (bit & 63);", "replacement": "self.words[0] |= 1u64;"}
+]

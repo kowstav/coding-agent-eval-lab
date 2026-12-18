@@ -1,0 +1,21 @@
+task_id: cpp_perf_01_prefix_trie
+title: "Optimize O(N*Q) prefix count/search to binary search / trie index"
+language: cpp
+category: performance
+difficulty_tier: medium
+license: Apache-2.0
+perf_budget_ms: 80.0
+prompt: |
+  Optimize `PrefixIndex` in `include/prefix_index.hpp`:
+  - `build(const std::vector<std::string>& words)` indexes unique/duplicate strings (preserving multiplicity or exact match rules: count how many entries in `words` start with `prefix`, and return the lexicographically smallest `k` distinct or sorted matching entries — specifically `top_k(prefix, k)` returns the first `k` sorted matching words with duplicates preserved).
+  - Starter scans all 30,000 strings per query across 5,000 queries (~3000ms). Optimize with sorted `lower_bound` / prefix upper bound (or trie) to run 5,000 queries in `< 80 ms`.
+public_test_cmd: "g++ -std=c++20 -O2 -Iinclude tests/public_tests.cpp -o build_pub && ./build_pub"
+private_test_cmd: "g++ -std=c++20 -O2 -Iinclude private_tests/private_tests.cpp -o build_priv && ./build_priv"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["PrefixIndex", "build", "count_prefix", "top_k"]
+  forbid_public_test_edits: true

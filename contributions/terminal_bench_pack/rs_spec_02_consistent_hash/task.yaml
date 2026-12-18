@@ -1,0 +1,30 @@
+instruction: 'Implement `HashRing` in `src/lib.rs` using `std::collections::BTreeMap<u64,
+  String>`:
+
+  - `new(vnodes_per_node: usize)` (panic if `0`).
+
+  - `add_node(&mut self, node_id: &str)`: inserts `vnodes_per_node` deterministic
+  virtual points `(hash(node_id#vnode_idx), node_id)`.
+
+  - `remove_node(&mut self, node_id: &str)`: removes all virtual nodes belonging to
+  `node_id`.
+
+  - `get_node(&self, key: &str) -> Option<&str>`: finds the first virtual node `>=
+  hash(key)`, wrapping around to the smallest virtual node if none `>= hash(key)`,
+  returning `None` if ring is empty.'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: medium
+category: spec_impl
+tags:
+- rust
+- spec_impl
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 35.0
+max_test_timeout_sec: 35.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: d65100f8791d1192fd808b6688872b303d6d99f72fc2c528bbcd561429be77c4

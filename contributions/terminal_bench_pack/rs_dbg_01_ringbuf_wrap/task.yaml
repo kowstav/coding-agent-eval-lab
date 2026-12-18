@@ -1,0 +1,28 @@
+instruction: 'Fix `RingBuffer<T>` in `src/lib.rs`:
+
+  - `new(cap)` creates a fixed-capacity ring buffer (`cap > 0`, panic on `cap == 0`).
+
+  - `push_overwrite(val) -> Option<T>`: appends `val`; when full, overwrites and returns
+  the oldest evicted element (`Some(old)`), advancing `head`.
+
+  - `pop() -> Option<T>` removes and returns the oldest element.
+
+  - `peek_nth(idx) -> Option<&T>` indexes from oldest (`0`) to newest (`len - 1`).
+
+  - `drain_vec() -> Vec<T>` drains all elements in FIFO order leaving the buffer empty.'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: easy
+category: debugging
+tags:
+- rust
+- debugging
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 35.0
+max_test_timeout_sec: 35.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: 2e751a47585951d78cae041c6976c698093dc0f40a0cfdcd82498a1ae508745d

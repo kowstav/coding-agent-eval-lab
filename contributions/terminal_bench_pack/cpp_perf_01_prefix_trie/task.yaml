@@ -1,0 +1,24 @@
+instruction: "Optimize `PrefixIndex` in `include/prefix_index.hpp`:\n- `build(const\
+  \ std::vector<std::string>& words)` indexes unique/duplicate strings (preserving\
+  \ multiplicity or exact match rules: count how many entries in `words` start with\
+  \ `prefix`, and return the lexicographically smallest `k` distinct or sorted matching\
+  \ entries \u2014 specifically `top_k(prefix, k)` returns the first `k` sorted matching\
+  \ words with duplicates preserved).\n- Starter scans all 30,000 strings per query\
+  \ across 5,000 queries (~3000ms). Optimize with sorted `lower_bound` / prefix upper\
+  \ bound (or trie) to run 5,000 queries in `< 80 ms`."
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: medium
+category: performance
+tags:
+- cpp
+- performance
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 30.0
+max_test_timeout_sec: 30.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: 5e56444f403eafb9a6b6cfce39fe45e64ab7d273d9cf55cc05d5be853fab50f0

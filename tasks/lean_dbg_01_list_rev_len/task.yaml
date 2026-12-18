@@ -1,0 +1,22 @@
+task_id: lean_dbg_01_list_rev_len
+title: "Fix broken Lean 4 proofs for custom list reverse length and involution"
+language: lean
+category: debugging
+difficulty_tier: easy
+license: Apache-2.0
+prompt: |
+  Fix the broken proofs in `MainTask.lean` inside `namespace BenchTask` without using `sorry`, `admit`, or custom axioms:
+  - Complete `revAppend_length : ∀ (xs acc : List α), (revAppend xs acc).length = xs.length + acc.length`
+  - Complete `myReverse_length : ∀ (xs : List α), (myReverse xs).length = xs.length`
+  - Complete `myReverse_inv : ∀ (xs : List α), myReverse (myReverse xs) = xs`
+public_test_cmd: "lean MainTask.lean"
+private_test_cmd: "python3 private_tests/check_lean.py"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  lean_target_file: "MainTask.lean"
+  lean_theorems: ["BenchTask.revAppend_length", "BenchTask.myReverse_length", "BenchTask.myReverse_inv"]
+  forbid_public_test_edits: true

@@ -1,0 +1,4 @@
+[
+  {"id": "mut_left_assoc_pow", "file": "expr_eval.py", "target": "exp = self.parse_unary()", "replacement": "exp = self.parse_primary()"},
+  {"id": "mut_ignore_trailing", "file": "expr_eval.py", "target": "if parser.peek() is not None:\n        raise ExprSyntaxError(f\"Trailing token: {parser.peek()}\")", "replacement": "pass"}
+]

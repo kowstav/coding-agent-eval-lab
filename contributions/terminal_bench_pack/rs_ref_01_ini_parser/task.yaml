@@ -1,0 +1,27 @@
+instruction: 'Refactor `src/lib.rs` so `parse_ini(input: &str) -> Result<IniDoc, ParseError>`
+  never panics on malformed input:
+
+  - Support `[section]` headers (`""` default global section before any header), `key
+  = value` pairs (split on first `=`), inline `#` or `;` comments when unquoted, and
+  double-quoted strings with `\"`, `\n`, `\\` escapes.
+
+  - Return `Err(ParseError { line, message })` (1-indexed `line`) on empty keys, missing
+  `=`, unclosed `[section]`, or unterminated quoted strings.
+
+  - Provide `IniDoc::get(&self, section: &str, key: &str) -> Option<&str>`.'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: medium
+category: refactoring
+tags:
+- rust
+- refactoring
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 35.0
+max_test_timeout_sec: 35.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: c1ddead8163605653775a13a168967a96d0cde1dd1b6c7d3caf5f7480fcc3459

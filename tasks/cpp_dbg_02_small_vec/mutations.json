@@ -1,0 +1,4 @@
+[
+  {"id": "mut_no_pop_dtor", "file": "include/small_vec.hpp", "target": "data_[size_].~T();", "replacement": "// leaked dtor"},
+  {"id": "mut_no_inline_move_dtor", "file": "include/small_vec.hpp", "target": "new (data_ + i) T(std::move(other.data_[i]));\n                other.data_[i].~T();", "replacement": "new (data_ + i) T(std::move(other.data_[i]));"}
+]

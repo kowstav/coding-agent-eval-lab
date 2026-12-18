@@ -1,0 +1,5 @@
+[
+  {"id": "mut_gt_expiry", "file": "cache.py", "target": "if now >= exp:", "replacement": "if now > exp:"},
+  {"id": "mut_no_move_get", "file": "cache.py", "target": "self._store.move_to_end(key)\n        return val", "replacement": "return val"},
+  {"id": "mut_no_purge_put", "file": "cache.py", "target": "self._purge_expired(now)", "replacement": "pass"}
+]

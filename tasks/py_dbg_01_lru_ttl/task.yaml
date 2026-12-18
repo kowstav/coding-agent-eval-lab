@@ -1,0 +1,21 @@
+task_id: py_dbg_01_lru_ttl
+title: "Fix LRU cache TTL expiry and recency eviction ordering"
+language: python
+category: debugging
+difficulty_tier: easy
+license: Apache-2.0
+prompt: |
+  Fix `TTLLRUCache` in `cache.py` so that:
+  1. Calling `get(key)` on an expired entry removes it and returns `None` instead of refreshing its LRU position.
+  2. Calling `get(key)` on a live entry updates recency (`move_to_end`) so it is NOT evicted before older keys.
+  3. `put(key, val, ttl_s)` evicts expired entries BEFORE counting capacity or evicting live LRU keys, uses monotonic clock equality `now >= expires_at` as expired, and validates `capacity > 0` and `ttl_s > 0`.
+public_test_cmd: "pytest -q tests"
+private_test_cmd: "pytest -q private_tests"
+budget:
+  timeout_s: 20.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["TTLLRUCache", "get", "put", "size"]
+  forbid_public_test_edits: true

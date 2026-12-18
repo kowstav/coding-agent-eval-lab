@@ -1,0 +1,20 @@
+instruction: "In `MainTask.lean` (`namespace BenchTask`):\n1. Replace naive `fibFast`\
+  \ so it computes `fib n` in `O(n)` linear time using tail recursion / pair accumulator\
+  \ `(a, b)` (capable of instant `#eval fibFast 500` in Lean).\n2. Prove `fibFast_eq_fib\
+  \ : \u2200 (n : Nat), fibFast n = fib n` with zero `sorry`."
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: medium
+category: performance
+tags:
+- lean
+- performance
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 30.0
+max_test_timeout_sec: 30.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+license: Apache-2.0
+content_sha256: ac843ede816f71bbbcf6ca1ac9a57d32f2fb14920cffc2b7541a6f6f33fff261

@@ -1,0 +1,4 @@
+[
+  {"id": "mut_no_head_advance", "file": "src/lib.rs", "target": "self.head = (self.head + 1) % self.cap;\n            evicted", "replacement": "evicted"},
+  {"id": "mut_zero_cap_allowed", "file": "src/lib.rs", "target": "assert!(cap > 0, \"RingBuffer capacity must be > 0\");", "replacement": ""}
+]

@@ -1,0 +1,5 @@
+[package]
+name = "rs_ref_01_ini_parser"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"

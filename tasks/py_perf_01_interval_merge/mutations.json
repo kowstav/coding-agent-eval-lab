@@ -1,0 +1,4 @@
+[
+  {"id": "mut_touching_not_merged", "file": "intervals.py", "target": "if s <= le:", "replacement": "if s < le:"},
+  {"id": "mut_bisect_wrong_bound", "file": "intervals.py", "target": "if idx >= 0 and merged[idx][0] <= p <= merged[idx][1]:", "replacement": "if idx > 0 and merged[idx][0] <= p < merged[idx][1]:"}
+]

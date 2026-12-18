@@ -1,0 +1,26 @@
+instruction: "Implement `RaftLog` in `include/raft_log.hpp` (1-indexed Raft log entries\
+  \ `{term, command}`):\n- `last_index()`, `last_term()`, `term_at(idx)` (`0` when\
+  \ `idx == 0` or out of bounds), `commit_index()`.\n- `append_local(term, cmd)` appends\
+  \ locally and returns new 1-based index.\n- `append_entries(prev_log_index, prev_log_term,\
+  \ entries, leader_commit) -> bool`:\n  1. Return `false` if `prev_log_index > last_index()`\
+  \ OR `term_at(prev_log_index) != prev_log_term`.\n  2. Walk `entries` starting at\
+  \ `idx = prev_log_index + 1`: if an existing entry conflicts (`term_at(idx) != entry.term`),\
+  \ truncate existing log from `idx` onward and append remaining entries; DO NOT truncate\
+  \ already-matching prefix entries if an older RPC arrives out-of-order!\n  3. Advance\
+  \ `commit_index_ = max(commit_index_, min(leader_commit, last_index()))` monotonically."
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: hard
+category: spec_impl
+tags:
+- cpp
+- spec_impl
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 30.0
+max_test_timeout_sec: 30.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 30
+license: Apache-2.0
+content_sha256: 929376e1b3f9efa0e56802502b20a949bcc24aa5bdb5f11e9f875dee4fb958fe

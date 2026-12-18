@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+target/
+.lake/
+*.olean
+*.ilean
+*.trace
+a.out
+*.out
+.eval_tmp/
+.DS_Store

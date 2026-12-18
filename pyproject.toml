@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eval-lab"
+version = "0.1.0"
+description = "Reproducible Long-Horizon Coding-Agent Evaluation Lab across Python, Rust, C++20, and Lean 4"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = [
+  "pyyaml>=6.0",
+  "pydantic>=2.6",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pytest>=8.0",
+]
+
+[project.optional-dependencies]
+inspect = ["inspect-ai>=0.3.40"]
+server = ["transformers>=4.45", "accelerate>=0.34", "fastapi>=0.115", "uvicorn>=0.30"]
+
+[project.scripts]
+eval-lab = "eval_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

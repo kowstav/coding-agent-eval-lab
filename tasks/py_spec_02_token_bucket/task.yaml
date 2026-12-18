@@ -1,0 +1,24 @@
+task_id: py_spec_02_token_bucket
+title: "Implement hierarchical multi-tenant token bucket rate limiter with burst borrow"
+language: python
+category: spec_impl
+difficulty_tier: medium
+license: Apache-2.0
+prompt: |
+  Implement `HierarchicalRateLimiter` in `rate_limiter.py`:
+  - Shared global bucket `(global_cap, global_refill_per_s)` initialized full at `clock()`.
+  - Per-tenant buckets registered via `configure_tenant(tenant_id, capacity, refill_per_s)` (initially full).
+  - `allow(tenant_id: str, cost: float = 1.0) -> bool`:
+    1. Refill both global and tenant buckets up to their capacities using `dt = max(0.0, now - last_ts)`.
+    2. Require BOTH global bucket AND tenant bucket to have `>= cost` tokens BEFORE deducting from either (atomic no-partial-debit!).
+    3. Unknown `tenant_id` raises `KeyError`; non-positive `cost` raises `ValueError`.
+public_test_cmd: "pytest -q tests"
+private_test_cmd: "pytest -q private_tests"
+budget:
+  timeout_s: 20.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 12
+semantic_rules:
+  required_symbols: ["HierarchicalRateLimiter", "configure_tenant", "allow", "available"]
+  forbid_public_test_edits: true

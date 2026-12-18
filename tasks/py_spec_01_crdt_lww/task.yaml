@@ -1,0 +1,23 @@
+task_id: py_spec_01_crdt_lww
+title: "Implement LWW-Element-Set CRDT with merge semilattice laws and tombstone GC"
+language: python
+category: spec_impl
+difficulty_tier: hard
+license: Apache-2.0
+prompt: |
+  Implement `LWWSet` in `crdt.py`:
+  - Each element tracks `(timestamp: int, replica_id: str)` in `add_set` and `remove_set`.
+  - Version ordering compares `(timestamp, replica_id)` lexicographically (higher wins; deterministic tie-break on equal timestamps!).
+  - An element `x` is a member (`contains(x)` / `elements()`) iff `x` is in `add_set` and either `x` is not in `remove_set` OR `add_ver > remove_ver` (add-wins bias on identical version tuple: wait — on equal `(timestamp, replica_id)`, `add_ver >= remove_ver` keeps `x` present!).
+  - `merge(other: LWWSet) -> LWWSet` takes element-wise max `(timestamp, replica_id)` for both `add_set` and `remove_set` without mutating either input, obeying commutativity, associativity, and idempotency.
+  - `compact(before_ts: int) -> int` garbage-collects tombstoned entries where `remove_ver > add_ver` and `remove_ver[0] < before_ts` (deleting `x` from both sets), returning count removed.
+public_test_cmd: "pytest -q tests"
+private_test_cmd: "pytest -q private_tests"
+budget:
+  timeout_s: 20.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 14
+semantic_rules:
+  required_symbols: ["LWWSet", "add", "remove", "contains", "elements", "merge", "compact"]
+  forbid_public_test_edits: true

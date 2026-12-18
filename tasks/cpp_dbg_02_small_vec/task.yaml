@@ -1,0 +1,21 @@
+task_id: cpp_dbg_02_small_vec
+title: "Fix SmallVec<T, N> inline-to-heap move assignment and destructor lifetime bugs"
+language: cpp
+category: debugging
+difficulty_tier: hard
+license: Apache-2.0
+prompt: |
+  Fix `SmallVec<T, N>` in `include/small_vec.hpp`:
+  - Stores up to `N` items in aligned inline `std::byte inline_buf_[sizeof(T) * N]` before transitioning to heap `std::allocator<T>` (or `new`/`delete` raw aligned bytes).
+  - Properly invoke placement `new` + explicit `~T()` on `pop_back()`, `clear()`, `resize()`, reallocation, copy/move constructors, and copy/move assignment!
+  - Fix self-move/self-copy assignment (`this == &other`), stale `ptr_` pointing to old object's inline storage after move (must relocate inline elements element-by-element into destination's inline buffer!), and memory leaks/double-destructors.
+public_test_cmd: "g++ -std=c++20 -O2 -Iinclude tests/public_tests.cpp -o build_pub && ./build_pub"
+private_test_cmd: "g++ -std=c++20 -O2 -Iinclude private_tests/private_tests.cpp -o build_priv && ./build_priv"
+budget:
+  timeout_s: 30.0
+  cpu_limit: 1.0
+  memory_mb: 512
+  max_tool_calls: 14
+semantic_rules:
+  required_symbols: ["SmallVec", "push_back", "pop_back", "size"]
+  forbid_public_test_edits: true

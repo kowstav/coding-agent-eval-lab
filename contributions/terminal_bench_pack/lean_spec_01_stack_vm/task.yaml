@@ -1,0 +1,20 @@
+instruction: "In `MainTask.lean` (`namespace BenchTask`), implement `eval`, `exec`,\
+  \ `compile`, and prove without `sorry`:\n- `exec_append : \u2200 (p q : List Instr)\
+  \ (s : List Int), exec (p ++ q) s = (exec p s).bind (exec q)`\n- `compile_correct\
+  \ : \u2200 (e : Expr) (s : List Int), exec (compile e) s = some (eval e :: s)`"
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: hard
+category: spec_impl
+tags:
+- lean
+- spec_impl
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 30.0
+max_test_timeout_sec: 30.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 30
+license: Apache-2.0
+content_sha256: 62ab17f2f23b48a8743541df11c9399b743c9fccbbea06a559dba8b9a7e158c4

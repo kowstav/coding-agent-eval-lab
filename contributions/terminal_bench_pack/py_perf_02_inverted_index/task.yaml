@@ -1,0 +1,26 @@
+instruction: 'Optimize `InvertedSearchIndex` in `search_index.py` using postings lists
+  (inverted index) instead of scanning all documents per query.
+
+  - Lowercase ASCII alphanumeric tokenization (`re.findall(r"[a-z0-9]+", text.lower())`).
+
+  - Rank matching documents by BM25 (`k1=1.5, b=0.75`, `idf = log(1 + (N - df + 0.5)/(df
+  + 0.5))`), returning `(doc_id, score)` sorted by `(-score, doc_id)` up to `top_k`.
+
+  - Must pass parity tests AND answer 400 queries over 4,000 documents in under 500
+  ms.'
+author_name: kowstav
+author_email: opensource@coding-agent-eval-lab.org
+difficulty: hard
+category: performance
+tags:
+- python
+- performance
+- eval-lab
+- reproducible
+parser_name: pytest
+max_agent_timeout_sec: 20.0
+max_test_timeout_sec: 20.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 30
+license: Apache-2.0
+content_sha256: 3ad6fd2245fb3de5fc65d54d35017025191a2e73b1dfd885d1d84e325afcc967

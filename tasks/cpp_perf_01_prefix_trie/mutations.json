@@ -1,0 +1,4 @@
+[
+  {"id": "mut_unsorted", "file": "include/prefix_index.hpp", "target": "std::sort(words_.begin(), words_.end());", "replacement": "// missing sort"},
+  {"id": "mut_off_by_one", "file": "include/prefix_index.hpp", "target": "static_cast<size_t>(hi - lo);", "replacement": "static_cast<size_t>(hi - lo) > 0 ? static_cast<size_t>(hi - lo) - 1 : 0;"}
+]
