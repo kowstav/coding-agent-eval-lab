@@ -40,7 +40,7 @@ def post_openai_chat(
     tools: Optional[List[dict]] = None,
     temperature: float = 0.2,
     seed: int = 11,
-    max_tokens: int = 1024,
+    max_tokens: int = 2048,
     timeout_s: float = 90.0,
 ) -> dict:
     url = base_url.rstrip("/") + "/chat/completions"
@@ -76,7 +76,7 @@ def post_anthropic_messages(
     messages: List[dict],
     tools: Optional[List[dict]] = None,
     temperature: float = 0.2,
-    max_tokens: int = 1024,
+    max_tokens: int = 2048,
     timeout_s: float = 90.0,
 ) -> dict:
     url = "https://api.anthropic.com/v1/messages"

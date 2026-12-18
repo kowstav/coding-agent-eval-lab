@@ -57,6 +57,12 @@ class TaskSandbox:
         starter = task_dir / self.task.starter_dir
         shutil.copytree(starter, self.workdir, ignore=_ignore_build_artifacts)
 
+        gitignore = (
+            "build_pub\nbuild_priv\n*.o\n*.out\n*.olean\ntarget/\nCargo.lock\n"
+            ".lake/\n__pycache__/\n.pytest_cache/\n*.pyc\nprivate_tests/\n"
+        )
+        (self.workdir / ".gitignore").write_text(gitignore, encoding="utf-8")
+
         env = os.environ.copy()
         env.setdefault("GIT_AUTHOR_NAME", "eval-lab")
         env.setdefault("GIT_AUTHOR_EMAIL", "eval-lab@example.org")
@@ -103,13 +109,17 @@ class TaskSandbox:
             errors="replace",
         )
         parts = [res.stdout.strip()]
+        skip_names = {"build_pub", "build_priv", "Cargo.lock", ".gitignore"}
         for fn in untracked.stdout.splitlines():
             fn = fn.strip()
-            if not fn or fn.startswith("private_tests"):
+            if not fn or fn.startswith("private_tests") or Path(fn).name in skip_names:
                 continue
             p = self.workdir / fn
             if p.is_file() and p.stat().st_size < 65536:
-                parts.append(f"+++ b/{fn}\n{p.read_text(encoding='utf-8', errors='replace')}")
+                raw = p.read_bytes()
+                if b"\x00" in raw[:4096]:
+                    continue
+                parts.append(f"+++ b/{fn}\n{raw.decode('utf-8', errors='replace')}")
         return "\n".join(p for p in parts if p)
 
     def apply_gold_solution(self) -> None:

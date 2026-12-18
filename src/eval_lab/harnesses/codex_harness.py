@@ -82,10 +82,12 @@ def _apply_codex_patch(workdir: Path, args: Dict[str, Any]) -> tuple[int, str]:
     if old_txt is not None and new_txt is not None:
         if not p.exists():
             return 1, f"File does not exist: {rel}"
-        cur = p.read_text(encoding="utf-8")
-        if str(old_txt) not in cur:
+        cur = p.read_text(encoding="utf-8").replace("\r\n", "\n")
+        old_norm = str(old_txt).replace("\r\n", "\n")
+        new_norm = str(new_txt).replace("\r\n", "\n")
+        if old_norm not in cur:
             return 1, f"old_text not found in {rel}"
-        p.write_text(cur.replace(str(old_txt), str(new_txt), 1), encoding="utf-8")
+        p.write_text(cur.replace(old_norm, new_norm, 1), encoding="utf-8")
         return 0, f"Patched {rel}"
     return 1, "Provide either `content` or (`old_text`, `new_text`)"
 
@@ -145,8 +147,9 @@ class CodexProtocolHarness(AgentHarness):
         files_list = list_workspace_summary(sandbox.workdir)
         sys_prompt = (
             "You are Codex, a concise terminal coding agent. You have two tools: `shell` and `apply_patch`.\n"
-            "Inspect the repository, patch the target implementation cleanly without editing tests, "
-            "run the public verification command once, and finish with a brief DONE summary.\n"
+            "Note: the public test command is only a minimal smoke check — starter code may already pass it while missing requirements.\n"
+            "Always read the target source file(s), implement EVERY requirement and edge case in the specification without editing tests,\n"
+            "prefer full-file `apply_patch(path, content)` for clean rewrites, verify with the public test command, and never run `git clone`, `git commit`, or `git push`.\n"
             "When calling a tool without native tool syntax, emit one ```json\n{\"tool\": \"...\", \"args\": {...}}\n``` block."
         )
         user_msg = (

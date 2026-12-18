@@ -146,8 +146,7 @@ def _exec_claude_tool(workdir: Path, sandbox: TaskSandbox, name: str, args: Dict
         lines = Path(safe).read_text(encoding="utf-8", errors="replace").splitlines()
         s = max(1, int(args.get("start_line") or 1))
         e = min(len(lines), int(args.get("end_line") or min(len(lines), s + 199)))
-        numbered = [f"{idx}: {lines[idx - 1]}" for idx in range(s, e + 1)]
-        return 0, "\n".join(numbered), round((time.perf_counter() - t0) * 1000.0, 2)
+        return 0, "\n".join(lines[s - 1 : e]), round((time.perf_counter() - t0) * 1000.0, 2)
 
     if name == "grep_search":
         pat = str(args.get("pattern", ""))
@@ -186,10 +185,16 @@ def _exec_claude_tool(workdir: Path, sandbox: TaskSandbox, name: str, args: Dict
         if old_t is not None and new_t is not None:
             if not p.exists():
                 return 1, f"Missing file: {rel}", 0.5
-            cur = p.read_text(encoding="utf-8")
-            if str(old_t) not in cur:
-                return 1, f"old_text did not match {rel}. Call `view_file` to check exact lines.", 0.5
-            p.write_text(cur.replace(str(old_t), str(new_t), 1), encoding="utf-8")
+            cur = p.read_text(encoding="utf-8").replace("\r\n", "\n")
+            old_norm = str(old_t).replace("\r\n", "\n")
+            new_norm = str(new_t).replace("\r\n", "\n")
+            if old_norm not in cur:
+                stripped_old = re.sub(r"(?m)^\d+:\s", "", old_norm)
+                if stripped_old in cur:
+                    old_norm = stripped_old
+                else:
+                    return 1, f"old_text did not match {rel}. Call `view_file` or pass full-file `content`.", 0.5
+            p.write_text(cur.replace(old_norm, new_norm, 1), encoding="utf-8")
             msg = f"Patched {rel}. Re-run public tests via `bash` to verify."
             return 0, msg, round((time.perf_counter() - t0) * 1000.0, 2)
         return 1, "Provide `content` or (`old_text`, `new_text`).", 0.5
@@ -224,11 +229,12 @@ class ClaudeCodeProtocolHarness(AgentHarness):
         files_list = list_workspace_summary(sandbox.workdir)
         sys_prompt = (
             "You are Claude Code, a methodical software engineering agent.\n"
+            "Note: `public_test_cmd` is only a minimal smoke check — starter code may already pass it while failing hidden specification tests.\n"
             "Follow a strict 4-phase workflow:\n"
             "1) Inspect source and public test files with `view_file` or `grep_search`.\n"
-            "2) Diagnose root cause before editing.\n"
-            "3) Apply minimal edits using `edit_file` without modifying public tests.\n"
-            "4) Verify with `bash` using the public test command before ending.\n"
+            "2) Diagnose every requirement and edge case in the specification before editing.\n"
+            "3) Apply clean edits using `edit_file` (prefer full-file `content` for files under 200 lines) without modifying tests.\n"
+            "4) Verify with `bash` using `public_test_cmd` and check edge cases before ending.\n"
             "When emitting JSON tool calls explicitly, output one ```json\n{\"tool\": \"...\", \"args\": {...}}\n``` block."
         )
         user_msg = (
