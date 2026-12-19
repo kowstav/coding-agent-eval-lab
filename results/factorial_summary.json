@@ -1,0 +1,628 @@
+{
+  "total_traces": 336,
+  "unique_tasks": 28,
+  "cells": [
+    {
+      "cell": "qwen2.5-coder:14b | claude-code-harness",
+      "model_id": "qwen2.5-coder:14b",
+      "harness_id": "claude-code-harness",
+      "total_trials": 84,
+      "unique_tasks": 28,
+      "solved_trials": 18,
+      "pass_at_1_pct": 21.43,
+      "wilson_95_ci_pct": [
+        14.01,
+        31.35
+      ],
+      "cluster_boot_95_ci_pct": [
+        9.52,
+        35.71
+      ],
+      "pass_pow_k_pct": 10.71,
+      "consistent_tasks": 3,
+      "mean_tool_calls": 4.3,
+      "mean_tokens": 9710.9,
+      "total_cost_usd": 0.3199,
+      "mean_cost_usd": 0.00381,
+      "mean_latency_s": 91.18,
+      "human_interventions": 132,
+      "mean_mutation_kill_pct": 100.0,
+      "mean_patch_hygiene": 99.4,
+      "failure_modes": {
+        "PASS": 18,
+        "TIMEOUT": 1,
+        "BUILD_ERROR": 21,
+        "PUBLIC_TEST_FAIL": 22,
+        "PRIVATE_TEST_FAIL": 21,
+        "PATCH_POLICY_VIOLATION": 1
+      },
+      "solve_by_language_pct": {
+        "cpp": 27.78,
+        "lean": 0.0,
+        "python": 33.33,
+        "rust": 20.83
+      },
+      "solve_by_category_pct": {
+        "debugging": 29.17,
+        "performance": 14.29,
+        "refactoring": 0.0,
+        "spec_impl": 38.1
+      }
+    },
+    {
+      "cell": "qwen2.5-coder:14b | codex-harness",
+      "model_id": "qwen2.5-coder:14b",
+      "harness_id": "codex-harness",
+      "total_trials": 84,
+      "unique_tasks": 28,
+      "solved_trials": 21,
+      "pass_at_1_pct": 25.0,
+      "wilson_95_ci_pct": [
+        16.97,
+        35.21
+      ],
+      "cluster_boot_95_ci_pct": [
+        10.71,
+        40.48
+      ],
+      "pass_pow_k_pct": 17.86,
+      "consistent_tasks": 5,
+      "mean_tool_calls": 4.35,
+      "mean_tokens": 10056.8,
+      "total_cost_usd": 0.3378,
+      "mean_cost_usd": 0.00402,
+      "mean_latency_s": 137.9,
+      "human_interventions": 144,
+      "mean_mutation_kill_pct": 100.0,
+      "mean_patch_hygiene": 100.0,
+      "failure_modes": {
+        "PASS": 21,
+        "TIMEOUT": 1,
+        "BUILD_ERROR": 20,
+        "PUBLIC_TEST_FAIL": 19,
+        "PRIVATE_TEST_FAIL": 23
+      },
+      "solve_by_language_pct": {
+        "cpp": 27.78,
+        "lean": 0.0,
+        "python": 37.5,
+        "rust": 29.17
+      },
+      "solve_by_category_pct": {
+        "debugging": 41.67,
+        "performance": 19.05,
+        "refactoring": 0.0,
+        "spec_impl": 33.33
+      }
+    },
+    {
+      "cell": "qwen2.5-coder:3b | claude-code-harness",
+      "model_id": "qwen2.5-coder:3b",
+      "harness_id": "claude-code-harness",
+      "total_trials": 84,
+      "unique_tasks": 28,
+      "solved_trials": 1,
+      "pass_at_1_pct": 1.19,
+      "wilson_95_ci_pct": [
+        0.21,
+        6.44
+      ],
+      "cluster_boot_95_ci_pct": [
+        0.0,
+        3.57
+      ],
+      "pass_pow_k_pct": 0.0,
+      "consistent_tasks": 0,
+      "mean_tool_calls": 3.36,
+      "mean_tokens": 11462.4,
+      "total_cost_usd": 0.1369,
+      "mean_cost_usd": 0.00163,
+      "mean_latency_s": 83.45,
+      "human_interventions": 115,
+      "mean_mutation_kill_pct": 100.0,
+      "mean_patch_hygiene": 98.81,
+      "failure_modes": {
+        "PASS": 1,
+        "TIMEOUT": 2,
+        "BUILD_ERROR": 33,
+        "PUBLIC_TEST_FAIL": 23,
+        "PRIVATE_TEST_FAIL": 23,
+        "PATCH_POLICY_VIOLATION": 2
+      },
+      "solve_by_language_pct": {
+        "cpp": 0.0,
+        "lean": 0.0,
+        "python": 0.0,
+        "rust": 4.17
+      },
+      "solve_by_category_pct": {
+        "debugging": 0.0,
+        "performance": 0.0,
+        "refactoring": 5.56,
+        "spec_impl": 0.0
+      }
+    },
+    {
+      "cell": "qwen2.5-coder:3b | codex-harness",
+      "model_id": "qwen2.5-coder:3b",
+      "harness_id": "codex-harness",
+      "total_trials": 84,
+      "unique_tasks": 28,
+      "solved_trials": 2,
+      "pass_at_1_pct": 2.38,
+      "wilson_95_ci_pct": [
+        0.66,
+        8.27
+      ],
+      "cluster_boot_95_ci_pct": [
+        0.0,
+        7.14
+      ],
+      "pass_pow_k_pct": 0.0,
+      "consistent_tasks": 0,
+      "mean_tool_calls": 3.45,
+      "mean_tokens": 10891.7,
+      "total_cost_usd": 0.1309,
+      "mean_cost_usd": 0.00156,
+      "mean_latency_s": 88.61,
+      "human_interventions": 144,
+      "mean_mutation_kill_pct": null,
+      "mean_patch_hygiene": 100.0,
+      "failure_modes": {
+        "PASS": 2,
+        "TIMEOUT": 2,
+        "BUILD_ERROR": 39,
+        "PUBLIC_TEST_FAIL": 23,
+        "PRIVATE_TEST_FAIL": 18
+      },
+      "solve_by_language_pct": {
+        "cpp": 0.0,
+        "lean": 0.0,
+        "python": 0.0,
+        "rust": 8.33
+      },
+      "solve_by_category_pct": {
+        "debugging": 8.33,
+        "performance": 0.0,
+        "refactoring": 0.0,
+        "spec_impl": 0.0
+      }
+    }
+  ],
+  "factorial_2x2": {
+    "models": [
+      "qwen2.5-coder:14b",
+      "qwen2.5-coder:3b"
+    ],
+    "harnesses": [
+      "claude-code-harness",
+      "codex-harness"
+    ],
+    "model_main_effect_pct": 21.43,
+    "model_main_95_ci": [
+      8.91,
+      35.13
+    ],
+    "model_perm_p": 0.0035,
+    "harness_main_effect_pct": -2.38,
+    "harness_main_95_ci": [
+      -7.74,
+      1.79
+    ],
+    "harness_perm_p": 0.4718,
+    "interaction_effect_pct": -2.38,
+    "interaction_95_ci": [
+      -9.52,
+      3.57
+    ],
+    "variance_eta2_pct": {
+      "task_difficulty": 43.19,
+      "model": 13.42,
+      "harness": 0.17,
+      "model_x_harness_interaction": 0.04,
+      "residual_stochasticity": 43.19
+    }
+  },
+  "pairwise_comparisons": [
+    {
+      "cell_a": "qwen2.5-coder:14b | claude-code-harness",
+      "cell_b": "qwen2.5-coder:14b | codex-harness",
+      "delta_pct": -3.57,
+      "delta_95_ci": [
+        -9.55,
+        1.19
+      ],
+      "perm_p_value": 0.4793
+    },
+    {
+      "cell_a": "qwen2.5-coder:14b | claude-code-harness",
+      "cell_b": "qwen2.5-coder:3b | claude-code-harness",
+      "delta_pct": 20.24,
+      "delta_95_ci": [
+        7.14,
+        34.52
+      ],
+      "perm_p_value": 0.008
+    },
+    {
+      "cell_a": "qwen2.5-coder:14b | claude-code-harness",
+      "cell_b": "qwen2.5-coder:3b | codex-harness",
+      "delta_pct": 19.05,
+      "delta_95_ci": [
+        7.14,
+        33.33
+      ],
+      "perm_p_value": 0.009
+    },
+    {
+      "cell_a": "qwen2.5-coder:14b | codex-harness",
+      "cell_b": "qwen2.5-coder:3b | claude-code-harness",
+      "delta_pct": 23.81,
+      "delta_95_ci": [
+        9.49,
+        39.29
+      ],
+      "perm_p_value": 0.0065
+    },
+    {
+      "cell_a": "qwen2.5-coder:14b | codex-harness",
+      "cell_b": "qwen2.5-coder:3b | codex-harness",
+      "delta_pct": 22.62,
+      "delta_95_ci": [
+        9.52,
+        36.9
+      ],
+      "perm_p_value": 0.0035
+    },
+    {
+      "cell_a": "qwen2.5-coder:3b | claude-code-harness",
+      "cell_b": "qwen2.5-coder:3b | codex-harness",
+      "delta_pct": -1.19,
+      "delta_95_ci": [
+        -7.14,
+        3.57
+      ],
+      "perm_p_value": 1.0
+    }
+  ],
+  "irt": {
+    "cell_abilities_theta": [
+      0.424,
+      0.591,
+      -0.538,
+      -0.477
+    ],
+    "items": [
+      {
+        "task_id": "rs_dbg_01_ringbuf_wrap",
+        "difficulty_tier": "easy",
+        "irt_difficulty_b": -2.569,
+        "empirical_solve_rate_pct": 58.33
+      },
+      {
+        "task_id": "cpp_dbg_01_arena_align",
+        "difficulty_tier": "easy",
+        "irt_difficulty_b": -1.828,
+        "empirical_solve_rate_pct": 50.0
+      },
+      {
+        "task_id": "py_spec_01_crdt_lww",
+        "difficulty_tier": "hard",
+        "irt_difficulty_b": -1.828,
+        "empirical_solve_rate_pct": 50.0
+      },
+      {
+        "task_id": "py_spec_02_token_bucket",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": -1.29,
+        "empirical_solve_rate_pct": 41.67
+      },
+      {
+        "task_id": "rs_perf_01_kway_merge",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": -1.29,
+        "empirical_solve_rate_pct": 41.67
+      },
+      {
+        "task_id": "cpp_spec_01_raft_log",
+        "difficulty_tier": "hard",
+        "irt_difficulty_b": -0.856,
+        "empirical_solve_rate_pct": 33.33
+      },
+      {
+        "task_id": "py_dbg_02_dag_scheduler",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": -0.856,
+        "empirical_solve_rate_pct": 33.33
+      },
+      {
+        "task_id": "py_dbg_01_lru_ttl",
+        "difficulty_tier": "easy",
+        "irt_difficulty_b": -0.122,
+        "empirical_solve_rate_pct": 16.67
+      },
+      {
+        "task_id": "rs_perf_02_bloom_bitset",
+        "difficulty_tier": "hard",
+        "irt_difficulty_b": -0.122,
+        "empirical_solve_rate_pct": 16.67
+      },
+      {
+        "task_id": "rs_ref_02_fsm_codec",
+        "difficulty_tier": "hard",
+        "irt_difficulty_b": 0.226,
+        "empirical_solve_rate_pct": 8.33
+      },
+      {
+        "task_id": "cpp_dbg_02_small_vec",
+        "difficulty_tier": "hard",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "cpp_perf_01_prefix_trie",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "cpp_perf_02_matmul_tile",
+        "difficulty_tier": "hard",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "cpp_ref_01_json_lexer",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "lean_dbg_01_list_rev_len",
+        "difficulty_tier": "easy",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "lean_dbg_02_bst_insert",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "lean_perf_01_fast_fib_equiv",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "lean_ref_01_sorted_merge",
+        "difficulty_tier": "hard",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "lean_spec_01_stack_vm",
+        "difficulty_tier": "hard",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "lean_spec_02_interval_arith",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "py_perf_01_interval_merge",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "py_perf_02_inverted_index",
+        "difficulty_tier": "hard",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "py_ref_01_expr_eval",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "py_ref_02_event_bus",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "rs_dbg_02_semver_cmp",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "rs_ref_01_ini_parser",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "rs_spec_01_merkle_tree",
+        "difficulty_tier": "hard",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      },
+      {
+        "task_id": "rs_spec_02_consistent_hash",
+        "difficulty_tier": "medium",
+        "irt_difficulty_b": 0.585,
+        "empirical_solve_rate_pct": 0.0
+      }
+    ],
+    "tier_spearman_rho": 0.1675,
+    "tier_spearman_p": 0.3943
+  },
+  "task_cell_matrix": {
+    "task_ids": [
+      "cpp_dbg_01_arena_align",
+      "cpp_dbg_02_small_vec",
+      "cpp_perf_01_prefix_trie",
+      "cpp_perf_02_matmul_tile",
+      "cpp_ref_01_json_lexer",
+      "cpp_spec_01_raft_log",
+      "lean_dbg_01_list_rev_len",
+      "lean_dbg_02_bst_insert",
+      "lean_perf_01_fast_fib_equiv",
+      "lean_ref_01_sorted_merge",
+      "lean_spec_01_stack_vm",
+      "lean_spec_02_interval_arith",
+      "py_dbg_01_lru_ttl",
+      "py_dbg_02_dag_scheduler",
+      "py_perf_01_interval_merge",
+      "py_perf_02_inverted_index",
+      "py_ref_01_expr_eval",
+      "py_ref_02_event_bus",
+      "py_spec_01_crdt_lww",
+      "py_spec_02_token_bucket",
+      "rs_dbg_01_ringbuf_wrap",
+      "rs_dbg_02_semver_cmp",
+      "rs_perf_01_kway_merge",
+      "rs_perf_02_bloom_bitset",
+      "rs_ref_01_ini_parser",
+      "rs_ref_02_fsm_codec",
+      "rs_spec_01_merkle_tree",
+      "rs_spec_02_consistent_hash"
+    ],
+    "cells": [
+      "qwen2.5-coder:14b | claude-code-harness",
+      "qwen2.5-coder:14b | codex-harness",
+      "qwen2.5-coder:3b | claude-code-harness",
+      "qwen2.5-coder:3b | codex-harness"
+    ],
+    "values_pct": [
+      [
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        66.7,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        33.3,
+        33.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        100.0,
+        66.7,
+        0.0,
+        66.7,
+        33.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        66.7,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        33.3,
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        66.7,
+        100.0,
+        0.0,
+        100.0,
+        33.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        33.3,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        66.7,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}

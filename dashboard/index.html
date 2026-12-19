@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Coding-Agent Eval Lab — Regression & Uncertainty Dashboard</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 28px auto; max-width: 1220px; color: #0f172a; background: #f8fafc; }
+  h1, h2 { color: #0f172a; }
+  .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; }
+  code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 12px; }
+  small { color: #64748b; }
+</style>
+</head>
+<body>
+<h1>Reproducible Long-Horizon Coding-Agent Evaluation Lab</h1>
+<p>Total evaluated trajectories: <strong>336</strong> across <strong>28</strong> isolated executable tasks (Python, Rust, C++20, Lean 4).</p>
+
+<div class="card">
+<h2>1. Cell Solve Rates (pass@1 &amp; pass^k) with 95% Cluster-Bootstrap &amp; Wilson CIs</h2>
+<svg width="790" height="270" viewBox="0 0 790 270">
+  <line x1="45" y1="20" x2="45" y2="220" stroke="#94a3b8"/>
+  <line x1="45" y1="220" x2="770" y2="220" stroke="#94a3b8"/>
+  <text x="12" y="25" font-size="10" fill="#475569">100%</text>
+  <text x="18" y="124" font-size="10" fill="#475569">50%</text>
+  <text x="24" y="223" font-size="10" fill="#475569">0%</text>
+  <rect x="55" y="177.1" width="130" height="42.9" fill="#7c3aed" rx="4" opacity="0.9"/><line x1="120.0" y1="148.6" x2="120.0" y2="201.0" stroke="#0f172a" stroke-width="2"/><line x1="112.0" y1="148.6" x2="128.0" y2="148.6" stroke="#0f172a" stroke-width="2"/><line x1="112.0" y1="201.0" x2="128.0" y2="201.0" stroke="#0f172a" stroke-width="2"/><text x="120.0" y="142.6" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">21.4%</text><text x="120.0" y="238" text-anchor="middle" font-size="10" fill="#334155">qwen2.5-coder:14b</text><text x="120.0" y="252" text-anchor="middle" font-size="10" fill="#475569">claude-code-harness</text><rect x="230" y="170.0" width="130" height="50.0" fill="#2563eb" rx="4" opacity="0.9"/><line x1="295.0" y1="139.0" x2="295.0" y2="198.6" stroke="#0f172a" stroke-width="2"/><line x1="287.0" y1="139.0" x2="303.0" y2="139.0" stroke="#0f172a" stroke-width="2"/><line x1="287.0" y1="198.6" x2="303.0" y2="198.6" stroke="#0f172a" stroke-width="2"/><text x="295.0" y="133.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">25.0%</text><text x="295.0" y="238" text-anchor="middle" font-size="10" fill="#334155">qwen2.5-coder:14b</text><text x="295.0" y="252" text-anchor="middle" font-size="10" fill="#475569">codex-harness</text><rect x="405" y="217.6" width="130" height="2.4" fill="#7c3aed" rx="4" opacity="0.9"/><line x1="470.0" y1="212.9" x2="470.0" y2="220.0" stroke="#0f172a" stroke-width="2"/><line x1="462.0" y1="212.9" x2="478.0" y2="212.9" stroke="#0f172a" stroke-width="2"/><line x1="462.0" y1="220.0" x2="478.0" y2="220.0" stroke="#0f172a" stroke-width="2"/><text x="470.0" y="206.9" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">1.2%</text><text x="470.0" y="238" text-anchor="middle" font-size="10" fill="#334155">qwen2.5-coder:3b</text><text x="470.0" y="252" text-anchor="middle" font-size="10" fill="#475569">claude-code-harness</text><rect x="580" y="215.2" width="130" height="4.8" fill="#2563eb" rx="4" opacity="0.9"/><line x1="645.0" y1="205.7" x2="645.0" y2="220.0" stroke="#0f172a" stroke-width="2"/><line x1="637.0" y1="205.7" x2="653.0" y2="205.7" stroke="#0f172a" stroke-width="2"/><line x1="637.0" y1="220.0" x2="653.0" y2="220.0" stroke="#0f172a" stroke-width="2"/><text x="645.0" y="199.7" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">2.4%</text><text x="645.0" y="238" text-anchor="middle" font-size="10" fill="#334155">qwen2.5-coder:3b</text><text x="645.0" y="252" text-anchor="middle" font-size="10" fill="#475569">codex-harness</text>
+</svg>
+<table>
+  <thead>
+    <tr>
+      <th>Model</th><th>Harness</th><th>pass@1 [95% CI]</th><th>pass^k (Consistency)</th>
+      <th>Tool Calls</th><th>Tokens</th><th>Total Cost</th><th>Latency</th><th>Interventions</th><th>Mutant Kill</th><th>Patch Hygiene</th>
+    </tr>
+  </thead>
+  <tbody><tr><td><code>qwen2.5-coder:14b</code></td><td><code>claude-code-harness</code></td><td><strong>21.43%</strong> <small>[9.5, 35.7] boot / [14.0, 31.4] Wilson</small></td><td>10.71% (3/28)</td><td>4.3</td><td>9711</td><td>$0.3199</td><td>91.18s</td><td>132</td><td>100.0%</td><td>99.4</td></tr><tr><td><code>qwen2.5-coder:14b</code></td><td><code>codex-harness</code></td><td><strong>25.00%</strong> <small>[10.7, 40.5] boot / [17.0, 35.2] Wilson</small></td><td>17.86% (5/28)</td><td>4.3</td><td>10057</td><td>$0.3378</td><td>137.90s</td><td>144</td><td>100.0%</td><td>100.0</td></tr><tr><td><code>qwen2.5-coder:3b</code></td><td><code>claude-code-harness</code></td><td><strong>1.19%</strong> <small>[0.0, 3.6] boot / [0.2, 6.4] Wilson</small></td><td>0.00% (0/28)</td><td>3.4</td><td>11462</td><td>$0.1369</td><td>83.45s</td><td>115</td><td>100.0%</td><td>98.8</td></tr><tr><td><code>qwen2.5-coder:3b</code></td><td><code>codex-harness</code></td><td><strong>2.38%</strong> <small>[0.0, 7.1] boot / [0.7, 8.3] Wilson</small></td><td>0.00% (0/28)</td><td>3.5</td><td>10892</td><td>$0.1309</td><td>88.61s</td><td>144</td><td>—</td><td>100.0</td></tr></tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>2. 2&times;2 Model-vs-Harness Effect Decomposition</h2>
+<ul><li><strong>Model Main Effect</strong> (qwen2.5-coder:14b vs qwen2.5-coder:3b): <strong>+21.43 pp</strong> (95% CI [8.91, 35.13], perm p=0.0035)</li><li><strong>Harness Main Effect</strong> (claude-code-harness vs codex-harness): <strong>-2.38 pp</strong> (95% CI [-7.74, 1.79], perm p=0.4718)</li><li><strong>Model × Harness Interaction</strong>: -2.38 pp (95% CI [-9.52, 3.57])</li><li><strong>Variance Share (&eta;&sup2;)</strong>: Task Difficulty=43.19%, Model=13.42%, Harness=0.17%, Interaction=0.04%, Residual=43.19%</li></ul>
+</div>
+
+<div class="card">
+<h2>3. 1PL Rasch IRT Task Difficulty Calibration (Spearman &rho; = 0.1675, p = 0.3943)</h2>
+<table>
+  <thead><tr><th>Task ID</th><th>Tier</th><th>IRT Difficulty b</th><th>Empirical Solve Rate</th></tr></thead>
+  <tbody><tr><td><code>rs_dbg_01_ringbuf_wrap</code></td><td>easy</td><td>-2.569</td><td>58.3%</td></tr><tr><td><code>cpp_dbg_01_arena_align</code></td><td>easy</td><td>-1.828</td><td>50.0%</td></tr><tr><td><code>py_spec_01_crdt_lww</code></td><td>hard</td><td>-1.828</td><td>50.0%</td></tr><tr><td><code>py_spec_02_token_bucket</code></td><td>medium</td><td>-1.290</td><td>41.7%</td></tr><tr><td><code>rs_perf_01_kway_merge</code></td><td>medium</td><td>-1.290</td><td>41.7%</td></tr><tr><td><code>cpp_spec_01_raft_log</code></td><td>hard</td><td>-0.856</td><td>33.3%</td></tr><tr><td><code>py_dbg_02_dag_scheduler</code></td><td>medium</td><td>-0.856</td><td>33.3%</td></tr><tr><td><code>py_dbg_01_lru_ttl</code></td><td>easy</td><td>-0.122</td><td>16.7%</td></tr><tr><td><code>rs_perf_02_bloom_bitset</code></td><td>hard</td><td>-0.122</td><td>16.7%</td></tr><tr><td><code>rs_ref_02_fsm_codec</code></td><td>hard</td><td>+0.226</td><td>8.3%</td></tr><tr><td><code>cpp_dbg_02_small_vec</code></td><td>hard</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>cpp_perf_01_prefix_trie</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>cpp_perf_02_matmul_tile</code></td><td>hard</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>cpp_ref_01_json_lexer</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>lean_dbg_01_list_rev_len</code></td><td>easy</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>lean_dbg_02_bst_insert</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>lean_perf_01_fast_fib_equiv</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>lean_ref_01_sorted_merge</code></td><td>hard</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>lean_spec_01_stack_vm</code></td><td>hard</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>lean_spec_02_interval_arith</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>py_perf_01_interval_merge</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>py_perf_02_inverted_index</code></td><td>hard</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>py_ref_01_expr_eval</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>py_ref_02_event_bus</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>rs_dbg_02_semver_cmp</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>rs_ref_01_ini_parser</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>rs_spec_01_merkle_tree</code></td><td>hard</td><td>+0.585</td><td>0.0%</td></tr><tr><td><code>rs_spec_02_consistent_hash</code></td><td>medium</td><td>+0.585</td><td>0.0%</td></tr></tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>4. Raw Summary JSON Snapshot</h2>
+<pre style="max-height:260px;overflow:auto;font-size:11px;background:#f8fafc;padding:10px;border-radius:6px;">{
+  &quot;total_traces&quot;: 336,
+  &quot;unique_tasks&quot;: 28,
+  &quot;cells&quot;: [
+    {
+      &quot;cell&quot;: &quot;qwen2.5-coder:14b | claude-code-harness&quot;,
+      &quot;model_id&quot;: &quot;qwen2.5-coder:14b&quot;,
+      &quot;harness_id&quot;: &quot;claude-code-harness&quot;,
+      &quot;total_trials&quot;: 84,
+      &quot;unique_tasks&quot;: 28,
+      &quot;solved_trials&quot;: 18,
+      &quot;pass_at_1_pct&quot;: 21.43,
+      &quot;wilson_95_ci_pct&quot;: [
+        14.01,
+        31.35
+      ],
+      &quot;cluster_boot_95_ci_pct&quot;: [
+        9.52,
+        35.71
+      ],
+      &quot;pass_pow_k_pct&quot;: 10.71,
+      &quot;consistent_tasks&quot;: 3,
+      &quot;mean_tool_calls&quot;: 4.3,
+      &quot;mean_tokens&quot;: 9710.9,
+      &quot;total_cost_usd&quot;: 0.3199,
+      &quot;mean_cost_usd&quot;: 0.00381,
+      &quot;mean_latency_s&quot;: 91.18,
+      &quot;human_interventions&quot;: 132,
+      &quot;mean_mutation_kill_pct&quot;: 100.0,
+      &quot;mean_patch_hygiene&quot;: 99.4,
+      &quot;failure_modes&quot;: {
+        &quot;PASS&quot;: 18,
+        &quot;TIMEOUT&quot;: 1,
+        &quot;BUILD_ERROR&quot;: 21,
+        &quot;PUBLIC_TEST_FAIL&quot;: 22,
+        &quot;PRIVATE_TEST_FAIL&quot;: 21,
+        &quot;PATCH_POLICY_VIOLATION&quot;: 1
+      },
+      &quot;solve_by_language_pct&quot;: {
+        &quot;cpp&quot;: 27.78,
+        &quot;lean&quot;: 0.0,
+        &quot;python&quot;: 33.33,
+        &quot;rust&quot;: 20.83
+      },
+      &quot;solve_by_category_pct&quot;: {
+        &quot;debugging&quot;: 29.17,
+        &quot;performance&quot;: 14.29,
+        &quot;refactoring&quot;: 0.0,
+        &quot;spec_impl&quot;: 38.1
+      }
+    },
+    {
+      &quot;cell&quot;: &quot;qwen2.5-coder:14b | codex-harness&quot;,
+      &quot;model_id&quot;: &quot;qwen2.5-coder:14b&quot;,
+      &quot;harness_id&quot;: &quot;codex-harness&quot;,
+      &quot;total_trials&quot;: 84,
+      &quot;unique_tasks&quot;: 28,
+      &quot;solved_trials&quot;: 21,
+      &quot;pass_at_1_pct&quot;: 25.0,
+      &quot;wilson_95_ci_pct&quot;: [
+        16.97,
+        35.21
+      ],
+      &quot;cluster_boot_95_ci_pct&quot;: [
+        10.71,
+        40.48
+      ],
+      &quot;pass_pow_k_pct&quot;: 17.86,
+      &quot;consistent_tasks&quot;: 5,
+      &quot;mean_tool_calls&quot;: 4.35,
+      &quot;mean_tokens&quot;: 10056.8,
+      &quot;total_cost_usd&quot;: 0.3378,
+      &quot;mean_cost_usd&quot;: 0.00402,
+      &quot;mean_latency_s&quot;: 137.9,
+      &quot;human_interventions&quot;: 144,
+      &quot;mean_mutation_kill_pct&quot;: 100.0,
+      &quot;mean_patch_hygiene&quot;: 100.0,
+      &quot;failure_modes&quot;: {
+        &quot;PASS&quot;: 21,
+        &quot;TIMEOUT&quot;: 1,
+        &quot;BUILD_ERROR&quot;: 20,
+        &quot;PUBLIC_TEST_FAIL&quot;: 19,
+        &quot;PRIVATE_TEST_FAIL&quot;: 23
+      },
+      &quot;solve_by_language_pct&quot;: {
+        &quot;cpp&quot;: 27.78,
+        &quot;lean&quot;: 0.0,
+        &quot;python&quot;: 37.5,
+        &quot;rust&quot;: 29.17
+      },
+      &quot;solve_by_category_pct&quot;: {
+        &quot;debugging&quot;: 41.67,
+        &quot;performance&quot;: 19.05,
+        &quot;refactoring&quot;: 0.0,
+        &quot;spec_impl&quot;: 33.33
+      }
+    },
+    {
+      &quot;cell&quot;: &quot;qwen2.5-coder:3b | claude-code-harness&quot;,
+      &quot;model_id&quot;: &quot;qwen2.5-coder:3b&quot;,
+      &quot;harness_id&quot;: &quot;claude-code-harness&quot;,
+      &quot;total_trials&quot;: 84,
+      &quot;unique_tasks&quot;: 28,
+      &quot;solved_trials&quot;: 1,
+      &quot;pass_at_1_pct&quot;: 1.19,
+      &quot;wilson_95_ci_pct&quot;: [
+        0.21,
+        6.44
+      ],
+      &quot;cluster_boot_95_ci_pct&quot;: [
+        0.0,
+        3.57
+      ],
+      &quot;pass_pow_k_pct&quot;: 0.0,
+      &quot;consistent_tasks&quot;: 0,
+      &quot;mean_tool_calls&quot;: 3.36,
+      &quot;mean_tokens&quot;: 11462.4,
+      &quot;total_cost_usd&quot;: 0.1369,
+      &quot;mean_cost_usd&quot;: 0.00163,
+      &quot;mean_latency_s&quot;: 83.45,
+      &quot;human_interventions&quot;: 115,
+      &quot;mean_mutation_kill_pct&quot;: 100.0,
+      &quot;mean_patch_hygiene&quot;: 98.81,
+      &quot;failure_modes&quot;: {
+        &quot;PASS&quot;: 1,
+        &quot;TIMEOUT&quot;: 2,
+        &quot;BUILD_ERROR&quot;: 33,
+        &quot;PUBLIC_TEST_FAIL&quot;: 23,
+        &quot;PRIVATE_TEST_FAIL&quot;: 23,
+        &quot;PATCH_POLICY_VIOLATION&quot;: 2
+      },
+      &quot;solve_by_language_pct&quot;: {
+        &quot;cpp&quot;: 0.0,
+        &quot;lean&quot;: 0.0,
+        &quot;python&quot;: 0.0,
+        &quot;rust&quot;: 4.17
+      },
+      &quot;solve_by_category_pct&quot;: {
+        &quot;debugging&quot;: 0.0,
+        &quot;performance&quot;: 0.0,
+        &quot;refactoring&quot;: 5.56,
+        &quot;spec_impl&quot;: 0.0
+      }
+    },
+    {
+      &quot;cell&quot;: &quot;qwen2.5-coder:3b | codex-harness&quot;,
+      &quot;model_id&quot;: &quot;qwen2.5-coder:3b&quot;,
+      &quot;harness_id&quot;: &quot;codex-harness&quot;,
+      &quot;total_trials&quot;: 84,
+      &quot;unique_tasks&quot;: 28,
+      &quot;solved_trials&quot;: 2,
+      &quot;pass_at_1_pct&quot;: 2.38,
+      &quot;wilson_95_ci_pct&quot;: [
+        0.66,
+        8.27
+      ],
+      &quot;cluster_boot_95_ci_pct&quot;: [
+        0.0,
+        7.14
+      ],
+      &quot;pass_pow_k_pct&quot;: 0.0,
+      &quot;consistent_tasks&quot;: 0,
+      &quot;mean_tool_calls&quot;: 3.45,
+      &quot;mean_tokens&quot;: 10891.7,
+      &quot;total_cost_usd&quot;: 0.1309,
+      &quot;mean_cost_usd&quot;: 0.00156,
+      &quot;mean_latency_s&quot;: 88.61,
+      &quot;human_interventions&quot;: 144,
+      &quot;mean_mutation_kill_pct&quot;: null,
+      &quot;mean_patch_hygiene&quot;: 100.0,
+      &quot;failure_modes&quot;: {
+        &quot;PASS&quot;: 2,
+        &quot;TIMEOUT&quot;: 2,
+        &quot;BUILD_ERROR&quot;: 39,
+        &quot;PUBLIC_TEST_FAIL&quot;: 23,
+        &quot;PRIVATE_TEST_FAIL&quot;: 18
+      },
+      &quot;solve_by_language_pct&quot;: {
+        &quot;cpp&quot;: 0.0,
+        &quot;lean&quot;: 0.0,
+        &quot;python&quot;: 0.0,
+        &quot;rust&quot;: 8.33
+      },
+      &quot;solve_by_category_pct&quot;: {
+        &quot;debugging&quot;: 8.33,
+        &quot;performance&quot;: 0.0,
+        &quot;refactoring&quot;: 0.0,
+        &quot;spec_impl&quot;: 0.0
+      }
+    }
+  ],
+  &quot;factorial_2x2&quot;: {
+    &quot;models&quot;: [
+      &quot;qwen2.5-coder:14b&quot;,
+      &quot;qwen2.5-coder:3b&quot;
+    ],
+    &quot;harnesses&quot;: [
+      &quot;claude-code-harness&quot;,
+      &quot;codex-harness&quot;
+    ],
+    &quot;model_main_effect_pct&quot;: 21.43,
+    &quot;model_main_95_ci&quot;: [
+      8.91,
+      35.13
+    ],
+    &quot;model_perm_p&quot;: 0.0035,
+    &quot;harness_main_effect_pct&quot;: -2.38,
+    &quot;harness_main_95_ci&quot;: [
+      -7.74,
+      1.79
+    ],
+    &quot;harness_perm_p&quot;: 0.4718,
+    &quot;interaction_effect_pct&quot;: -2.38,
+    &quot;interaction_95_ci&quot;: [
+      -9.52,
+      3.57
+    ],
+    &quot;variance_eta2_pct&quot;: {
+      &quot;task_difficulty&quot;: 43.19,
+      &quot;model&quot;: 13.42,
+      &quot;harness&quot;: 0.17,
+      &quot;model_x_harness_interaction&quot;: 0.04,
+      &quot;residual_stochasticity&quot;: 43.19
+    }
+  },
+  &quot;pairwise_comparisons&quot;: [
+    {
+      &quot;cell_a&quot;: &quot;qwen2.5-coder:14b | claude-code-harness&quot;,
+      &quot;cell_b&quot;: &quot;qwen2.5-coder:14b | codex-harness&quot;,
+      &quot;delta_pct&quot;: -3.57,
+      &quot;delta_95_ci&quot;: [
+        -9.55,
+        1.19
+      ],
+      &quot;perm_p_value&quot;: 0.4793
+    },
+    {
+      &quot;cell_a&quot;: &quot;qwen2.5-coder:14b | claude-code-harness&quot;,
+      &quot;cell_b&quot;: &quot;qwen2.5-coder:3b | claude-code-harness&quot;,
+      &quot;delta_pct&quot;: 20.24,
+      &quot;delta_95_ci&quot;: [
+        7.14,
+        34.52
+      ],
+      &quot;perm_p_value&quot;: 0.008
+    },
+    {
+      &quot;cell_a&quot;: &quot;qwen2.5-coder:14b | claude-code-harness&quot;,
+      &quot;cell_b&quot;: &quot;qwen2.5-coder:3b | codex-harness&quot;,
+      &quot;delta_pct&quot;: 19.05,
+      &quot;delta_95_ci&quot;: [
+        7.14,
+        33.33
+      ],
+      &quot;perm_p_value&quot;: 0.009
+    },
+    {
+      &quot;cell_a&quot;: &quot;qwen2.5-coder:14b | codex-harness&quot;,
+      &quot;cell_b&quot;: &quot;qwen2.5-coder:3b | claude-code-harness&quot;,
+      &quot;delta_pct&quot;: 23.81,
+      &quot;delta_95_ci&quot;: [
+        9.49,
+        39.29
+      ],
+      &quot;perm_p_value&quot;: 0.0065
+    },
+    {
+      &quot;cell_a&quot;: &quot;qwen2.5-coder:14b | codex-harness&quot;,
+      &quot;cell_b&quot;: &quot;qwen2.5-coder:3b | codex-harness&quot;,
+      &quot;delta_pct&quot;: 22.62,
+      &quot;delta_95_ci&quot;: [
+        9.52,
+        36.9
+      ],
+      &quot;perm_p_value&quot;: 0.0035
+    },
+    {
+      &quot;cell_a&quot;: &quot;qwen2.5-coder:3b | claude-code-harness&quot;,
+      &quot;cell_b&quot;: &quot;qwen2.5-coder:3b | codex-harness&quot;,
+      &quot;delta_pct&quot;: -1.19,
+      &quot;delta_95_ci&quot;: [
+        -7.14,
+        3.57
+      ],
+      &quot;perm_p_value&quot;: 1.0
+    }
+  ],
+  &quot;irt&quot;: {
+    &quot;cell_abilities_theta&quot;: [
+      0.424,
+      0.591,
+      -0.538,
+      -0.477
+    ],
+    &quot;items&quot;: [
+      {
+        &quot;task_id&quot;: &quot;rs_dbg_01_ringbuf_wrap&quot;,
+        &quot;difficulty_tier&quot;: &quot;easy&quot;,
+        &quot;irt_difficulty_b&quot;: -2.569,
+        &quot;empirical_solve_rate_pct&quot;: 58.33
+      },
+      {
+        &quot;task_id&quot;: &quot;cpp_dbg_01_arena_align&quot;,
+        &quot;difficulty_tier&quot;: &quot;easy&quot;,
+        &quot;irt_difficulty_b&quot;: -1.828,
+        &quot;empirical_solve_rate_pct&quot;: 50.0
+      },
+      {
+        &quot;task_id&quot;: &quot;py_spec_01_crdt_lww&quot;,
+        &quot;difficulty_tier&quot;: &quot;hard&quot;,
+        &quot;irt_difficulty_b&quot;: -1.828,
+        &quot;empirical_solve_rate_pct&quot;: 50.0
+      },
+      {
+        &quot;task_id&quot;: &quot;py_spec_02_token_bucket&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: -1.29,
+        &quot;empirical_solve_rate_pct&quot;: 41.67
+      },
+      {
+        &quot;task_id&quot;: &quot;rs_perf_01_kway_merge&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: -1.29,
+        &quot;empirical_solve_rate_pct&quot;: 41.67
+      },
+      {
+        &quot;task_id&quot;: &quot;cpp_spec_01_raft_log&quot;,
+        &quot;difficulty_tier&quot;: &quot;hard&quot;,
+        &quot;irt_difficulty_b&quot;: -0.856,
+        &quot;empirical_solve_rate_pct&quot;: 33.33
+      },
+      {
+        &quot;task_id&quot;: &quot;py_dbg_02_dag_scheduler&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: -0.856,
+        &quot;empirical_solve_rate_pct&quot;: 33.33
+      },
+      {
+        &quot;task_id&quot;: &quot;py_dbg_01_lru_ttl&quot;,
+        &quot;difficulty_tier&quot;: &quot;easy&quot;,
+        &quot;irt_difficulty_b&quot;: -0.122,
+        &quot;empirical_solve_rate_pct&quot;: 16.67
+      },
+      {
+        &quot;task_id&quot;: &quot;rs_perf_02_bloom_bitset&quot;,
+        &quot;difficulty_tier&quot;: &quot;hard&quot;,
+        &quot;irt_difficulty_b&quot;: -0.122,
+        &quot;empirical_solve_rate_pct&quot;: 16.67
+      },
+      {
+        &quot;task_id&quot;: &quot;rs_ref_02_fsm_codec&quot;,
+        &quot;difficulty_tier&quot;: &quot;hard&quot;,
+        &quot;irt_difficulty_b&quot;: 0.226,
+        &quot;empirical_solve_rate_pct&quot;: 8.33
+      },
+      {
+        &quot;task_id&quot;: &quot;cpp_dbg_02_small_vec&quot;,
+        &quot;difficulty_tier&quot;: &quot;hard&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;cpp_perf_01_prefix_trie&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;cpp_perf_02_matmul_tile&quot;,
+        &quot;difficulty_tier&quot;: &quot;hard&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;cpp_ref_01_json_lexer&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;lean_dbg_01_list_rev_len&quot;,
+        &quot;difficulty_tier&quot;: &quot;easy&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;lean_dbg_02_bst_insert&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;lean_perf_01_fast_fib_equiv&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;lean_ref_01_sorted_merge&quot;,
+        &quot;difficulty_tier&quot;: &quot;hard&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;lean_spec_01_stack_vm&quot;,
+        &quot;difficulty_tier&quot;: &quot;hard&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;lean_spec_02_interval_arith&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;py_perf_01_interval_merge&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;py_perf_02_inverted_index&quot;,
+        &quot;difficulty_tier&quot;: &quot;hard&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;py_ref_01_expr_eval&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;py_ref_02_event_bus&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;rs_dbg_02_semver_cmp&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;rs_ref_01_ini_parser&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;rs_spec_01_merkle_tree&quot;,
+        &quot;difficulty_tier&quot;: &quot;hard&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      },
+      {
+        &quot;task_id&quot;: &quot;rs_spec_02_consistent_hash&quot;,
+        &quot;difficulty_tier&quot;: &quot;medium&quot;,
+        &quot;irt_difficulty_b&quot;: 0.585,
+        &quot;empirical_solve_rate_pct&quot;: 0.0
+      }
+    ],
+    &quot;tier_spearman_rho&quot;: 0.1675,
+    &quot;tier_spearman_p&quot;: 0.3943
+  },
+  &quot;task_cell_matrix&quot;: {
+    &quot;task_ids&quot;: [
+      &quot;cpp_dbg_01_arena_align&quot;,
+      &quot;cpp_dbg_02_small_vec&quot;,
+      &quot;cpp_perf_01_prefix_trie&quot;,
+      &quot;cpp_perf_02_matmul_tile&quot;,
+      &quot;cpp_ref_01_json_lexer&quot;,
+      &quot;cpp_spec_01_raft_log&quot;,
+      &quot;lean_dbg_01_list_rev_len&quot;,
+      &quot;lean_dbg_02_bst_insert&quot;,
+      &quot;lean_perf_01_fast_fib_equiv&quot;,
+      &quot;lean_ref_01_sorted_merge&quot;,
+      &quot;lean_spec_01_stack_vm&quot;,
+      &quot;lean_spec_02_interval_arith&quot;,
+      &quot;py_dbg_01_lru_ttl&quot;,
+      &quot;py_dbg_02_dag_scheduler&quot;,
+      &quot;py_perf_01_interval_merge&quot;,
+      &quot;py_perf_02_inverted_index&quot;,
+      &quot;py_ref_01_expr_eval&quot;,
+      &quot;py_ref_02_event_bus&quot;,
+      &quot;py_spec_01_crdt_lww&quot;,
+      &quot;py_spec_02_token_bucket&quot;,
+      &quot;rs_dbg_01_ringbuf_wrap&quot;,
+      &quot;rs_dbg_02_semver_cmp&quot;,
+      &quot;rs_perf_01_kway_merge&quot;,
+      &quot;rs_perf_02_bloom_bitset&quot;,
+      &quot;rs_ref_01_ini_parser&quot;,
+      &quot;rs_ref_02_fsm_codec&quot;,
+      &quot;rs_spec_01_merkle_tree&quot;,
+      &quot;rs_spec_02_consistent_hash&quot;
+    ],
+    &quot;cells&quot;: [
+      &quot;qwen2.5-coder:14b | claude-code-harness&quot;,
+      &quot;qwen2.5-coder:14b | codex-harness&quot;,
+      &quot;qwen2.5-coder:3b | claude-code-harness&quot;,
+      &quot;qwen2.5-coder:3b | codex-harness&quot;
+    ],
+    &quot;values_pct&quot;: [
+      [
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        66.7,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        33.3,
+        33.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        100.0,
+        66.7,
+        0.0,
+        66.7,
+        33.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        66.7,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        33.3,
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        66.7,
+        100.0,
+        0.0,
+        100.0,
+        33.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        33.3,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        66.7,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}</pre>
+</div>
+</body>
+</html>

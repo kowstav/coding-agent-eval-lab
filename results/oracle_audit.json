@@ -1,0 +1,10 @@
+{
+  "tasks_checked": 28,
+  "noop_solved_count": 0,
+  "noop_solved_ids": [],
+  "gold_solved_count": 28,
+  "gold_failed": [],
+  "mean_mutation_kill_pct": 100.0,
+  "low_mutation_tasks": [],
+  "passed": true
+}
